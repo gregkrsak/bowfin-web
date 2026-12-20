@@ -75,6 +75,20 @@
     'cargo install --locked --path compiler --bin bowfin'
   ].join('\n');
 
+  function renderPrereqCmd(cmd) {
+    const escaped = cmd
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+    return (
+      '<div class="code-panel rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">' +
+        '<code class="font-mono text-xs text-cyanbow overflow-x-auto whitespace-pre">' + escaped + '</code>' +
+        '<button type="button" data-copy-cmd="' + escaped + '" class="shrink-0 px-2.5 py-1 rounded-md text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy</button>' +
+      '</div>'
+    );
+  }
+
   const OS_GUIDES = {
     mac: {
       name: 'macOS',
@@ -82,12 +96,20 @@
       instructions: 'Press <strong>⌘ Command + Space</strong> to open Spotlight, type <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">Terminal</code>, and press <strong>Return</strong>.',
       heading: 'Install Bowfin 0.0.1 on macOS',
       prereqHtml:
-        '<div class="font-semibold" style="color: var(--text-primary);">One-time setup (if you don\'t already have Apple\'s C linker and Rust):</div>' +
-        '<ol class="space-y-2">' +
-          '<li><strong>1. C linker:</strong> Run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">xcode-select --install</code> (if macOS says Command Line Tools are already installed, you\'re set).</li>' +
-          '<li><strong>2. Official Rust manager (<code class="font-mono text-xs">rustup</code>):</strong> Run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">curl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code>, press <strong>Return</strong> for option <code class="font-mono text-xs">1</code>, then put Cargo on your <code class="font-mono text-xs">zsh</code> <code class="font-mono text-xs">PATH</code>: <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">echo \'export PATH="$HOME/.cargo/bin:$PATH"\' &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc</code></li>' +
-        '</ol>',
-      plain: 'Now paste this command to install Bowfin\'s pinned <code class="font-mono text-xs">1.80.0</code> Rust toolchain and build the standalone <code class="font-mono text-xs">bowfin</code> <code class="font-mono text-xs">0.0.1</code> binary (takes 1–3 minutes the first time):',
+        '<div class="font-semibold" style="color: var(--text-primary);">One-time setup (skip anything you already have):</div>' +
+        '<div class="space-y-2">' +
+          '<div><strong>1. Install Apple\'s free developer tools</strong> (if macOS says they\'re already installed, you\'re set):</div>' +
+          renderPrereqCmd('xcode-select --install') +
+        '</div>' +
+        '<div class="space-y-2">' +
+          '<div><strong>2. Install Rust</strong> (the tool that builds Bowfin for now). Paste this and press <strong>Return</strong> when asked:</div>' +
+          renderPrereqCmd("curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh") +
+        '</div>' +
+        '<div class="space-y-2">' +
+          '<div><strong>3. Let your terminal find Rust right away:</strong></div>' +
+          renderPrereqCmd('echo \'export PATH="$HOME/.cargo/bin:$PATH"\' >> ~/.zshrc && source ~/.zshrc') +
+        '</div>',
+      plain: 'Now paste this command to build and install Bowfin <code class="font-mono text-xs">0.0.1</code> (takes 1–3 minutes the first time):',
       cmd: INSTALL_PRIMARY_CMD,
       createHint: 'macOS / Linux terminal paste writes <code class="text-[#CFE7F5]">./first.bow</code> via <code class="text-[#CFE7F5]">cat &lt;&lt; \'EOF\' &gt; first.bow</code>'
     },
@@ -97,13 +119,26 @@
       instructions: 'Press <strong>Ctrl + Alt + T</strong> (or open <strong>Terminal</strong> from your applications menu).',
       heading: 'Install Bowfin 0.0.1 on Linux',
       prereqHtml:
-        '<div class="font-semibold" style="color: var(--text-primary);">One-time setup (C linker, Ubuntu/Debian <code class="font-mono text-xs">apt</code> check, and <code class="font-mono text-xs">~/.bashrc</code> <code class="font-mono text-xs">PATH</code>):</div>' +
-        '<ol class="space-y-2">' +
-          '<li><strong>1. Host C linker &amp; curl:</strong> On Ubuntu/Debian run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">sudo apt update &amp;&amp; sudo apt install -y curl build-essential</code> (on Fedora: <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">sudo dnf install -y curl gcc</code>).</li>' +
-          '<li><strong>2. Remove outdated <code class="font-mono text-xs">apt</code> Rust if present:</strong> System <code class="font-mono text-xs">apt</code> copies of Cargo/Rust (<code class="font-mono text-xs">&lt; 1.80</code>) ignore pinned toolchains and <code class="font-mono text-xs">~/.cargo/bin</code>. If installed, run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">sudo apt remove cargo rustc</code> first.</li>' +
-          '<li><strong>3. Official <code class="font-mono text-xs">rustup</code> + non-login desktop terminal <code class="font-mono text-xs">PATH</code>:</strong> Run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">curl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code> (press <strong>Enter</strong> for <code class="font-mono text-xs">1</code>), then add Cargo to <code class="font-mono text-xs">~/.bashrc</code> so Ubuntu/Debian desktop terminals find <code class="font-mono text-xs">bowfin</code> immediately: <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">echo \'export PATH="$HOME/.cargo/bin:$PATH"\' &gt;&gt; ~/.bashrc &amp;&amp; source ~/.bashrc</code></li>' +
-        '</ol>',
-      plain: 'Now paste this command to install Bowfin\'s pinned <code class="font-mono text-xs">1.80.0</code> Rust toolchain and build the standalone <code class="font-mono text-xs">bowfin</code> <code class="font-mono text-xs">0.0.1</code> binary (takes 1–3 minutes the first time):',
+        '<div class="font-semibold" style="color: var(--text-primary);">One-time setup (skip anything you already have):</div>' +
+        '<div class="space-y-2">' +
+          '<div><strong>1. Install basic build tools</strong> (Ubuntu / Debian):</div>' +
+          renderPrereqCmd('sudo apt update && sudo apt install -y curl build-essential') +
+          '<div class="text-xs" style="color: var(--text-muted);">On Fedora, use:</div>' +
+          renderPrereqCmd('sudo dnf install -y curl gcc') +
+        '</div>' +
+        '<div class="space-y-2">' +
+          '<div><strong>2. Remove older system Rust if installed via apt</strong> (Ubuntu/Debian system packages are too old for Bowfin):</div>' +
+          renderPrereqCmd('sudo apt remove cargo rustc') +
+        '</div>' +
+        '<div class="space-y-2">' +
+          '<div><strong>3. Install Rust</strong> (the tool that builds Bowfin for now). Paste this and press <strong>Enter</strong> when asked:</div>' +
+          renderPrereqCmd("curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh") +
+        '</div>' +
+        '<div class="space-y-2">' +
+          '<div><strong>4. Let your desktop terminal find Rust and Bowfin right away:</strong></div>' +
+          renderPrereqCmd('echo \'export PATH="$HOME/.cargo/bin:$PATH"\' >> ~/.bashrc && source ~/.bashrc') +
+        '</div>',
+      plain: 'Now paste this command to build and install Bowfin <code class="font-mono text-xs">0.0.1</code> (takes 1–3 minutes the first time):',
       cmd: INSTALL_PRIMARY_CMD,
       createHint: 'Linux / macOS terminal paste writes <code class="text-[#CFE7F5]">./first.bow</code> via <code class="text-[#CFE7F5]">cat &lt;&lt; \'EOF\' &gt; first.bow</code>'
     },
@@ -113,12 +148,16 @@
       instructions: 'Press the <strong>Windows</strong> key, type <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">PowerShell</code> (or <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">Terminal</code>), and press <strong>Enter</strong>.',
       heading: 'Install Bowfin 0.0.1 on Windows',
       prereqHtml:
-        '<div class="font-semibold" style="color: var(--text-primary);">One-time setup (Microsoft C++ linker <code class="font-mono text-xs">link.exe</code> and <code class="font-mono text-xs">rustup</code>):</div>' +
-        '<ol class="space-y-2">' +
-          '<li><strong>1. C++ Build Tools (<code class="font-mono text-xs">link.exe</code>):</strong> Install <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-cyan);">Visual Studio C++ Build Tools</a> and check <strong>"Desktop development with C++"</strong> so Cargo has the native Windows linker.</li>' +
-          '<li><strong>2. Official <code class="font-mono text-xs">rustup</code> + fresh window:</strong> Run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">winget install --id Rustlang.Rustup -e --source winget</code> (or visit <a href="https://rustup.rs" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-cyan);">rustup.rs</a>), then <strong>close PowerShell and open a brand-new window</strong> so Windows loads <code class="font-mono text-xs">%USERPROFILE%\\.cargo\\bin</code> onto your <code class="font-mono text-xs">PATH</code>.</li>' +
-        '</ol>',
-      plain: 'Paste these two lines into PowerShell to install Bowfin\'s pinned <code class="font-mono text-xs">1.80.0</code> Rust toolchain and compile <code class="font-mono text-xs">bowfin.exe</code> <code class="font-mono text-xs">0.0.1</code> cleanly on your own machine:',
+        '<div class="font-semibold" style="color: var(--text-primary);">One-time setup (skip anything you already have):</div>' +
+        '<div class="space-y-2">' +
+          '<div><strong>1. Install Microsoft\'s free C++ Build Tools:</strong> Download <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-cyan);">Visual Studio C++ Build Tools</a> and check <strong>"Desktop development with C++"</strong>.</div>' +
+        '</div>' +
+        '<div class="space-y-2">' +
+          '<div><strong>2. Install Rust</strong> (the tool that builds Bowfin for now):</div>' +
+          renderPrereqCmd('winget install --id Rustlang.Rustup -e --source winget') +
+          '<div class="text-xs" style="color: var(--text-muted);">Then <strong>close PowerShell and open a brand-new window</strong> so Windows picks up the new tools.</div>' +
+        '</div>',
+      plain: 'Now paste this command into PowerShell to build and install <code class="font-mono text-xs">bowfin.exe</code> <code class="font-mono text-xs">0.0.1</code> (takes 1–3 minutes the first time):',
       cmd: INSTALL_PRIMARY_CMD,
       createHint: 'Windows PowerShell paste writes BOM-free ASCII <code class="text-[#CFE7F5]">.\\first.bow</code> via <code class="text-[#CFE7F5]">@\' ... \'@ | Set-Content -Encoding ascii first.bow</code>'
     }
@@ -151,37 +190,40 @@
   ].join('\n');
 
   const BD014_CANONICAL_HTML = [
-    '<span class="tok-comment">// Amended BD-014 example: canonical explicit Bowfin keywords (`function`,</span>',
-    '<span class="tok-comment">// `mutable`, `&amp;mutable`, `Error`) compile to the exact same AST and proof</span>',
-    '<span class="tok-comment">// obligations as their compact Rust-style aliases.</span>',
+    '<span class="tok-comment">// Canonical explicit Bowfin keywords (function, mutable,</span>',
+    '<span class="tok-comment">// &amp;mutable, Error) compile to the exact same program and</span>',
+    '<span class="tok-comment">// proofs as their compact Rust-style aliases.</span>',
     '',
-    '<span class="tok-comment">// Percent constrains battery charge values to 0 through 100 inclusive.</span>',
+    '<span class="tok-comment">// Percent allows charge values from 0 through 100.</span>',
     '<span class="tok-kw">type</span> <span class="tok-type">Percent</span> = <span class="tok-kw">range</span> <span class="tok-num">0..100</span>;',
     '',
-    '<span class="tok-comment">// FaultCode names recoverable low-charge status codes from 1 through 3.</span>',
+    '<span class="tok-comment">// FaultCode names low-charge status codes from 1 to 3.</span>',
     '<span class="tok-kw">type</span> <span class="tok-type">FaultCode</span> = <span class="tok-kw">range</span> <span class="tok-num">1..3</span>;',
     '',
-    '<span class="tok-comment">// Battery stores its remaining charge in the bounded Percent domain.</span>',
+    '<span class="tok-comment">// Battery stores its remaining charge as a Percent.</span>',
     '<span class="tok-kw">record</span> <span class="tok-type">Battery</span> {',
     '    charge: <span class="tok-type">Percent</span>',
     '}',
     '',
-    '<span class="tok-comment">// Statically verified drain: `requires` ensures enough charge is stored, and</span>',
-    '<span class="tok-comment">// `ensures` proves the new charge equals `old(battery.charge) - amount`.</span>',
-    '<span class="tok-contract">verified</span> <span class="tok-kw">function</span> <span class="tok-fn">drain</span>(battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>, amount: <span class="tok-type">Percent</span>)',
+    '<span class="tok-comment">// Verified drain: requires enough charge up front, and</span>',
+    '<span class="tok-comment">// ensures the remaining charge matches exact subtraction.</span>',
+    '<span class="tok-contract">verified</span> <span class="tok-kw">function</span> <span class="tok-fn">drain</span>(',
+    '    battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>,',
+    '    amount: <span class="tok-type">Percent</span>',
+    ')',
     '    <span class="tok-contract">requires</span> amount &lt;= battery.charge',
     '    <span class="tok-contract">ensures</span> battery.charge == <span class="tok-fn">old</span>(battery.charge) - amount',
     '{',
     '    battery.charge -= amount;',
     '}',
     '',
-    '<span class="tok-comment">// Ordinary function checking a reserve floor and returning `Ok` or `Error`.</span>',
+    '<span class="tok-comment">// Check a reserve floor and return Ok or Error.</span>',
     '<span class="tok-kw">function</span> <span class="tok-fn">reserve_check</span>(',
     '    battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>,',
     '    floor: <span class="tok-type">Percent</span>,',
     '    code: <span class="tok-type">FaultCode</span>',
     ') -&gt; <span class="tok-type">Result</span>&lt;success: <span class="tok-type">Percent</span>, failure: <span class="tok-type">FaultCode</span>&gt; {',
-    '    <span class="tok-comment">// Copy the current bounded charge into a local mutable variable.</span>',
+    '    <span class="tok-comment">// Copy the current charge into a mutable local.</span>',
     '    <span class="tok-kw">let</span> <span class="tok-kw">mutable</span> current = battery.charge;',
     '    <span class="tok-kw">if</span> current &lt;= floor {',
     '        <span class="tok-kw">return</span> <span class="tok-fn">Error</span>(code);',
@@ -191,37 +233,40 @@
   ].join('\n');
 
   const BD014_ALIAS_HTML = [
-    '<span class="tok-comment">// Amended BD-014 example: compact Rust-style aliases (`fn`, `mut`, `&amp;mut`,</span>',
-    '<span class="tok-comment">// `Err`) normalize in the lexer to the exact same AST, types, ownership, and</span>',
-    '<span class="tok-comment">// verifier obligations as canonical explicit Bowfin keywords.</span>',
+    '<span class="tok-comment">// Compact Rust-style aliases (fn, mut, &amp;mut, Err) compile</span>',
+    '<span class="tok-comment">// to the exact same program, types, ownership, and proofs</span>',
+    '<span class="tok-comment">// as canonical explicit Bowfin keywords.</span>',
     '',
-    '<span class="tok-comment">// Percent constrains battery charge values to 0 through 100 inclusive.</span>',
+    '<span class="tok-comment">// Percent allows charge values from 0 through 100.</span>',
     '<span class="tok-kw">type</span> <span class="tok-type">Percent</span> = <span class="tok-kw">range</span> <span class="tok-num">0..100</span>;',
     '',
-    '<span class="tok-comment">// FaultCode names recoverable low-charge status codes from 1 through 3.</span>',
+    '<span class="tok-comment">// FaultCode names low-charge status codes from 1 to 3.</span>',
     '<span class="tok-kw">type</span> <span class="tok-type">FaultCode</span> = <span class="tok-kw">range</span> <span class="tok-num">1..3</span>;',
     '',
-    '<span class="tok-comment">// Battery stores its remaining charge in the bounded Percent domain.</span>',
+    '<span class="tok-comment">// Battery stores its remaining charge as a Percent.</span>',
     '<span class="tok-kw">record</span> <span class="tok-type">Battery</span> {',
     '    charge: <span class="tok-type">Percent</span>',
     '}',
     '',
-    '<span class="tok-comment">// Statically verified drain: `requires` ensures enough charge is stored, and</span>',
-    '<span class="tok-comment">// `ensures` proves the new charge equals `old(battery.charge) - amount`.</span>',
-    '<span class="tok-contract">verified</span> <span class="tok-kw">fn</span> <span class="tok-fn">drain</span>(battery: &amp;<span class="tok-kw">mut</span> <span class="tok-type">Battery</span>, amount: <span class="tok-type">Percent</span>)',
+    '<span class="tok-comment">// Verified drain: requires enough charge up front, and</span>',
+    '<span class="tok-comment">// ensures the remaining charge matches exact subtraction.</span>',
+    '<span class="tok-contract">verified</span> <span class="tok-kw">fn</span> <span class="tok-fn">drain</span>(',
+    '    battery: &amp;<span class="tok-kw">mut</span> <span class="tok-type">Battery</span>,',
+    '    amount: <span class="tok-type">Percent</span>',
+    ')',
     '    <span class="tok-contract">requires</span> amount &lt;= battery.charge',
     '    <span class="tok-contract">ensures</span> battery.charge == <span class="tok-fn">old</span>(battery.charge) - amount',
     '{',
     '    battery.charge -= amount;',
     '}',
     '',
-    '<span class="tok-comment">// Ordinary function checking a reserve floor and returning `Ok` or `Err`.</span>',
+    '<span class="tok-comment">// Check a reserve floor and return Ok or Err.</span>',
     '<span class="tok-kw">fn</span> <span class="tok-fn">reserve_check</span>(',
     '    battery: &amp;<span class="tok-kw">mut</span> <span class="tok-type">Battery</span>,',
     '    floor: <span class="tok-type">Percent</span>,',
     '    code: <span class="tok-type">FaultCode</span>',
     ') -&gt; <span class="tok-type">Result</span>&lt;success: <span class="tok-type">Percent</span>, failure: <span class="tok-type">FaultCode</span>&gt; {',
-    '    <span class="tok-comment">// Copy the current bounded charge into a local mutable variable.</span>',
+    '    <span class="tok-comment">// Copy the current charge into a mutable local.</span>',
     '    <span class="tok-kw">let</span> <span class="tok-kw">mut</span> current = battery.charge;',
     '    <span class="tok-kw">if</span> current &lt;= floor {',
     '        <span class="tok-kw">return</span> <span class="tok-fn">Err</span>(code);',
@@ -286,9 +331,9 @@
       num: 1,
       triple: 'x86_64-unknown-linux-gnu',
       category: 'hosted',
-      status: 'Active Proving Ground (Stage N2A)',
+      status: 'Active Proving Ground',
       shortRole: 'Hosted Linux baseline',
-      axis: '64-bit ELF, System V AMD64 ABI. Active proving ground for BED-038 dual backends (Direct LLVM via pinned llc-18 + Restricted C17 via GNU gcc) under 3-way parity with the reference interpreter.',
+      axis: '64-bit ELF, System V AMD64 ABI. Active proving ground for Bowfin\'s dual native backends (Direct LLVM via pinned llc-18 + Restricted C17 via GNU gcc) under 3-way parity with the reference interpreter.',
       ci: 'Native Linux host (pinned toolchain)'
     },
     {
@@ -313,13 +358,22 @@
       num: 4,
       triple: 'aarch64-unknown-linux-gnu',
       category: 'hosted',
-      status: 'Planned 64-bit ARM Target',
+      status: 'Planned ARM64 Linux Target',
       shortRole: 'ARM64 Linux',
-      axis: 'First 64-bit non-x86 hosted target; covers modern servers, SBCs, flight computers, and future seL4 foundations, and validates weak memory ordering once concurrency arrives.',
+      axis: 'First 64-bit non-x86 hosted target; proves ARM64 lowering and Direct LLVM vs. authentic GNU gcc backend independence across servers, SBCs, and flight computers.',
       ci: 'Native ARM64 Linux or qemu-aarch64 / qemu-system-aarch64'
     },
     {
       num: 5,
+      triple: 'aarch64-apple-darwin',
+      category: 'hosted',
+      status: 'Planned Apple Silicon Target',
+      shortRole: 'Apple Silicon macOS',
+      axis: 'Holds the ARM64 ISA constant from #4 while isolating ELF to Mach-O, Darwin ABI, and mandatory ad-hoc codesign. User builds use Apple Command Line Tools (cc/ld/codesign); ARM64 non-LLVM backend independence is proven on #4.',
+      ci: 'Apple Silicon macOS runner (Apple Command Line Tools)'
+    },
+    {
+      num: 6,
       triple: 'riscv32imac-unknown-none-elf',
       category: 'freestanding',
       status: 'Planned Open-ISA Bare Metal',
@@ -328,7 +382,7 @@
       ci: 'riscv32 GCC + LLVM, qemu-system-riscv32 / Renode, commodity RV32 MCUs'
     },
     {
-      num: 6,
+      num: 7,
       triple: 'SPARC V8 / LEON',
       category: 'aerospace',
       status: 'Planned Aerospace Heritage',
@@ -337,7 +391,7 @@
       ci: 'qemu-system-sparc -M leon3_generic, RTEMS SIS, optional GRLIB FPGA soft-core'
     },
     {
-      num: 7,
+      num: 8,
       triple: 'RV64 / HPSC',
       category: 'aerospace',
       status: 'Planned Next-Gen Spaceflight',
@@ -458,7 +512,7 @@
       const baseUrl = window.location.pathname + window.location.search;
       const desiredHash = targetView === 'home' ? '' : '#' + targetView;
       if (window.location.hash !== desiredHash) {
-        window.history.pushState({ view: targetView }, '', baseUrl + desiredHash);
+        try { window.history.pushState({ view: targetView }, '', baseUrl + desiredHash); } catch (_) {}
       }
     }
 
@@ -485,7 +539,7 @@
       scroll: !isInitialLoad
     });
     if (isInitialLoad && window.location.hash === '#home' && window.history && window.history.replaceState) {
-      window.history.replaceState({ view: 'home' }, '', window.location.pathname + window.location.search);
+      try { window.history.replaceState({ view: 'home' }, '', window.location.pathname + window.location.search); } catch (_) {}
     }
   }
 
@@ -760,6 +814,13 @@
     });
   });
 
+  document.addEventListener('click', function (ev) {
+    const btn = ev.target && ev.target.closest ? ev.target.closest('[data-copy-cmd]') : null;
+    if (!btn) return;
+    const cmd = btn.getAttribute('data-copy-cmd');
+    if (cmd) copyText(cmd, 'Copied command');
+  });
+
   document.getElementById('copy-install-btn').addEventListener('click', function () {
     copyText(OS_GUIDES[currentOs].cmd, 'Copied 0.0.1 install command');
   });
@@ -777,20 +838,20 @@
 
   function getFirstProgramText() {
     return [
-      '// First Bowfin program: model a bounded 0..100 battery percentage and let',
-      '// `bowfin verify` prove the `consume` contract before any code can run.',
+      '// Your first Bowfin program: model a battery from 0% to 100%',
+      '// and let Bowfin check the math before the program ever runs.',
       '',
-      '// Percent restricts charge values to the inclusive integer domain 0..100.',
+      '// A Percent can only be a whole number from 0 through 100.',
       'type Percent = range 0..100;',
       '',
-      '// Battery holds its current charge inside that bounded Percent domain.',
+      '// A Battery stores its current charge as a Percent.',
       'record Battery {',
       '    charge: Percent',
       '}',
       '',
-      '// Subtract `amount` from `battery`: `requires` obligates every caller to keep',
-      '// `amount` within `battery.charge`, and `ensures` proves the remaining charge',
-      '// equals `old(battery.charge) - amount` with no integer underflow.',
+      '// Use some battery charge. Bowfin proves two rules up front:',
+      '// you cannot spend more charge than the battery has left,',
+      '// and the new charge always equals the old charge minus amount.',
       'verified function consume(battery: &mutable Battery, amount: Percent)',
       '    requires amount <= battery.charge',
       '    ensures battery.charge == old(battery.charge) - amount',
@@ -798,8 +859,8 @@
       '    battery.charge -= amount;',
       '}',
       '',
-      '// Top-level call harness: start a mutable battery at 80% and test a draw.',
-      '// Try changing 50 to 90 and re-running `bowfin verify first.bow`.',
+      '// Start a battery at 80% and use 50%.',
+      '// Try changing 50 to 90 and running bowfin verify first.bow again.',
       'let mutable battery = Battery { charge: 80 };',
       'consume(&mutable battery, ' + firstProgramAmount + ');'
     ].join('\n');
