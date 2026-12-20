@@ -10,7 +10,13 @@
   // Listen for key presses anywhere on the page.
   document.addEventListener("keydown", function (event) {
     // Only navigate when Escape is pressed without modifier keys.
-    if (event.key === "Escape" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+    if (
+      event.key === "Escape" &&
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.shiftKey
+    ) {
       window.location.assign("/");
     }
   });
