@@ -1,13 +1,13 @@
 /*
- * Keyboard navigation for the Bowfin Second Reality Easter egg page.
+ * Keyboard navigation for the Bowfin /second-reality splash page.
  *
- * Pressing the Escape key returns the visitor to the main Bowfin home page,
- * matching the "ESC TO RETURN TO KNOWN WATERS" prompt shown in the splash art.
+ * Pressing Escape returns the visitor to the main Bowfin home page,
+ * matching the "ESC TO RETURN TO KNOWN WATERS" prompt on screen.
  */
 (function () {
   "use strict";
 
-  // Listen for key presses anywhere on the Easter egg page.
+  // Listen for key presses anywhere on the page.
   document.addEventListener("keydown", function (event) {
     // Only navigate when Escape is pressed without modifier keys.
     if (event.key === "Escape" && !event.altKey && !event.ctrlKey && !event.metaKey) {
