@@ -369,7 +369,7 @@
       category: 'hosted',
       status: 'Planned Apple Silicon Target',
       shortRole: 'Apple Silicon macOS',
-      axis: 'Holds the ARM64 ISA constant from #4 while isolating ELF to Mach-O, Darwin ABI, and mandatory ad-hoc codesign. User builds use Apple Command Line Tools (cc/ld/codesign); ARM64 non-LLVM backend independence is proven on #4.',
+      axis: 'Strictly Apple Silicon (x86_64-apple-darwin is out of scope). Holds the ARM64 ISA constant from #4 while isolating ELF to Mach-O, Darwin ABI, and mandatory ad-hoc codesign. User builds compile emitted Restricted C17 with Apple Command Line Tools (cc/Apple Clang, ld, codesign) for C17/Mach-O/ABI parity; ARM64 non-LLVM backend independence is proven on #4 via authentic GNU gcc.',
       ci: 'Apple Silicon macOS runner (Apple Command Line Tools)'
     },
     {
@@ -948,7 +948,7 @@
       caption.innerHTML = 'Showing <strong>Canonical Bowfin</strong>: verified cleanly in <code class="font-mono">bowfin 0.0.1</code>; zero files in <code class="font-mono">examples/*.bow</code> use abbreviated keywords.';
     } else {
       codeBlock.innerHTML = BD014_ALIAS_HTML;
-      caption.innerHTML = 'Showing <strong>Rust-Style Aliases</strong>: verified cleanly in <code class="font-mono">bowfin 0.0.1</code> with identical AST, types, and proof obligations under amended BD-014.';
+      caption.innerHTML = 'Showing <strong>Rust-Style Aliases</strong>: verified cleanly in <code class="font-mono">bowfin 0.0.1</code> with identical behavior, types, ownership, and proof obligations.';
     }
   }
 
@@ -991,7 +991,7 @@
     });
   });
 
-  // ---------- Roadmap: 7-Target Progression ----------
+  // ---------- Roadmap: 8-Target Progression ----------
   function renderTargets(filter) {
     currentTargetFilter = filter;
     document.querySelectorAll('.target-filter-btn').forEach(function (btn) {
