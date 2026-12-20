@@ -7,9 +7,9 @@ Zero frameworks, zero Node build chain, zero external runtime JavaScript. Everyt
 ## Repository layout
 
 - `index.html` — Single-page site with four views (**Home**, **Start in 5 Min**, **From Rust**, **Roadmap**)
-- `styles.css` — Precompiled utility CSS + Bowfin Direction 2 (*Depth Current*) theme
-- `app.js` — Interactive `examples/battery.bow` explorer, live `bowfin verify` simulator, OS switcher, BD-014 spelling toggle, and 7-target roadmap inspector
-- `assets/` — Canonical transparent Bowfin fish cutouts, sunlit Depth Current hero backdrop, `guarantee-boundaries.svg`, favicons, and `og-card.jpg` social preview
+- `styles.css` — Precompiled utility CSS + self-hosted `@font-face` declarations + Bowfin Direction 2 (*Depth Current*) theme
+- `app.js` — Interactive `examples/battery.bow` explorer, live `bowfin verify` simulator, OS switcher, BD-014 spelling toggle, URL hash routing, and 7-target roadmap inspector
+- `assets/` — Canonical transparent Bowfin fish cutouts, sunlit Depth Current hero backdrop, `guarantee-boundaries.svg` and `guarantee-boundaries-mobile.svg`, self-hosted variable WOFF2 fonts (`assets/fonts/`), favicons, and `og-card.jpg` social preview
 - `.nojekyll` — Tells GitHub Pages to serve files directly without Jekyll processing
 
 ## Deploy to GitHub Pages (3 steps)
@@ -17,17 +17,17 @@ Zero frameworks, zero Node build chain, zero external runtime JavaScript. Everyt
 ### 1. Push to `gregkrsak/bowfin-web`
 
 ```sh
-git init -b main
+git init -b prod
 git add .
 git commit -m "Initial Bowfin website (Direction 2 — Depth Current)"
 git remote add origin https://github.com/gregkrsak/bowfin-web.git
-git push -u origin main
+git push -u origin prod
 ```
 
 ### 2. Enable GitHub Pages (staging check first)
 
 1. Open **Settings → Pages** in `gregkrsak/bowfin-web`.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select `main` and `/ (root)`, and click **Save**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select `prod` and `/ (root)`, and click **Save**.
 3. Wait ~30 seconds and preview the live site at `https://gregkrsak.github.io/bowfin-web/`.
 
 ### 3. Connect `bowfin-lang.com` when ready
