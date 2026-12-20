@@ -123,7 +123,6 @@ summary:focus-visible,
 .hero-depth-stage {
   position: relative;
   background-color: #060A12;
-  border-bottom: 1px solid var(--border-hairline);
   overflow: hidden;
 }
 
@@ -138,13 +137,38 @@ summary:focus-visible,
   pointer-events: none;
 }
 
-/* Keep hero dark behind lower editorial statement in both dark & light themes (#5 WEB-M04) */
 .hero-backdrop-fade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(6, 10, 18, 0.20) 0%, rgba(6, 10, 18, 0.34) 52%, rgba(6, 10, 18, 0.88) 84%, #060A12 100%);
+    linear-gradient(180deg, rgba(6, 10, 18, 0.18) 0%, rgba(6, 10, 18, 0.28) 54%, rgba(6, 10, 18, 0.86) 86%, #060A12 100%);
   pointer-events: none;
+}
+
+.hero-stage-inner {
+  padding-bottom: 8.5rem;
+}
+
+@media (min-width: 640px) {
+  .hero-stage-inner {
+    padding-bottom: 10.5rem;
+  }
+}
+
+/* Light mode: keep rich ocean behind all hero text, then feather smoothly into #F6F9FC across the bottom 150px */
+html:not(.dark) .hero-backdrop-fade {
+  background:
+    linear-gradient(180deg,
+      rgba(246, 249, 252, 0) 0%,
+      rgba(246, 249, 252, 0) calc(100% - 150px),
+      rgba(246, 249, 252, 0.28) calc(100% - 95px),
+      rgba(246, 249, 252, 0.78) calc(100% - 42px),
+      #F6F9FC 100%),
+    linear-gradient(180deg,
+      rgba(6, 10, 18, 0.18) 0%,
+      rgba(6, 10, 18, 0.32) 55%,
+      rgba(6, 10, 18, 0.68) calc(100% - 130px),
+      rgba(6, 10, 18, 0.78) 100%);
 }
 
 .fish-float {
@@ -278,4 +302,10 @@ input[type="range"] {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Disable programming ligatures so <=, >=, ==, -> render as the exact keyboard characters */
+code, kbd, pre, samp, .font-mono {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
 }

@@ -9,7 +9,7 @@ Zero frameworks, zero Node build chain, zero external runtime JavaScript, and ze
 - `index.html` — Single-page site with four views (**Home**, **Start in 5 Min**, **From Rust**, **Roadmap**)
 - `404.html` — Branded Smoked Bowfin (`404 BRAND`) page for unknown paths on GitHub Pages
 - `styles.css` — Precompiled utility CSS + self-hosted `@font-face` declarations + Bowfin Direction 2 (*Depth Current*) theme
-- `app.js` — Interactive `examples/battery.bow` explorer, live `bowfin verify` simulator, OS switcher, BD-014 spelling toggle, URL hash routing, and 7-target roadmap inspector
+- `app.js` — Interactive `examples/battery.bow` explorer, live `bowfin verify` simulator, OS switcher, canonical/alias spelling toggle, URL hash routing, and 8-target roadmap inspector
 - `assets/` — Canonical transparent Bowfin fish cutouts, sunlit Depth Current hero backdrop, `guarantee-boundaries.svg` and `guarantee-boundaries-mobile.svg`, self-hosted variable WOFF2 fonts (`assets/fonts/` with `SIL OFL-1.1` license in `assets/fonts/OFL.txt`), Smoked Bowfin 404 art, favicons, and `og-card.jpg` social preview
 - `.nojekyll` — Tells GitHub Pages to serve files directly without Jekyll processing
 

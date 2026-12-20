@@ -66,7 +66,7 @@
       <button type="button" data-nav="start" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-secondary);">Start in 5 Min</button>
       <button type="button" data-nav="rust" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-secondary);">From Rust</button>
       <button type="button" data-nav="roadmap" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-secondary);">Roadmap</button>
-      <a href="https://github.com/gregkrsak/bowfin" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--accent-cyan);">GitHub Repository (SSOT) ↗</a>
+      <a href="https://github.com/gregkrsak/bowfin" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--accent-cyan);">GitHub Repository ↗</a>
     </div>
   </header>
 
@@ -80,7 +80,7 @@
         <img src="./assets/depth-current-hero.jpg" alt="" aria-hidden="true" class="hero-backdrop-img" />
         <div class="hero-backdrop-fade"></div>
 
-        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
+        <div class="hero-stage-inner relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16">
           <!-- Upper Hero Lockup: Floating Canonical Fish + Bold BOWFIN Wordmark -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div class="lg:col-span-6 flex justify-center lg:justify-start">
@@ -434,7 +434,7 @@ known:
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--text-primary);">What works today—and where the line stops</h2>
           </div>
           <button type="button" id="home-to-roadmap-btn" class="text-xs font-mono font-semibold self-start sm:self-auto" style="color: var(--accent-cyan);">
-            View the 7-Target Native Roadmap →
+            View the 8-Target Native Roadmap →
           </button>
         </div>
 
@@ -445,17 +445,17 @@ known:
             </div>
             <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--text-secondary);">
               <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Verified frontend:</strong> ownership, path-sensitive borrowing, <code class="font-mono text-xs">range</code> domain types, <code class="font-mono text-xs">requires</code>/<code class="font-mono text-xs">ensures</code> contracts, and ordinary effect upper bounds.</span></li>
-              <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Cross-platform MIR interpreter:</strong> run ordinary programs and Sentinel 0 profiles directly via <code class="font-mono text-xs">bowfin run</code>.</span></li>
+              <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Cross-platform interpreter:</strong> run ordinary programs and Sentinel 0 profiles directly via <code class="font-mono text-xs">bowfin run</code>.</span></li>
               <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Experimental dual native backends (Linux x86-64):</strong> Direct LLVM (pinned <code class="font-mono text-xs">llc-18</code>) and Restricted C17 (GNU <code class="font-mono text-xs">gcc</code>) verified under 3-way parity with the interpreter for resource-free functions.</span></li>
             </ul>
           </div>
 
           <div class="surface-card rounded-2xl p-6 space-y-4">
             <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold px-2.5 py-1 rounded-md" style="background-color: color-mix(in srgb, var(--accent-amber) 14%, transparent); color: var(--accent-amber);">
-              ⚠ Honest Experimental Boundaries (Stage N2A)
+              ⚠ Honest Experimental Boundaries
             </div>
             <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--text-secondary);">
-              <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>Not production-ready:</strong> native executable linking targets <code class="font-mono text-xs">x86_64-unknown-linux-gnu</code> at <code class="font-mono text-xs">-O0</code> for resource-free (<code class="font-mono text-xs">EffectSet::EMPTY</code>) functions only.</span></li>
+              <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>Not production-ready:</strong> native executable linking targets <code class="font-mono text-xs">x86_64-unknown-linux-gnu</code> at <code class="font-mono text-xs">-O0</code> for resource-free functions only.</span></li>
               <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>Fail-closed by design:</strong> native compilation of <code class="font-mono text-xs">Result</code>, linear <code class="font-mono text-xs">Resource</code>, non-empty <code class="font-mono text-xs">effects</code>, owned Move replacement, or <code class="font-mono text-xs">Sentinel 0</code> refuses cleanly and points you to <code class="font-mono text-xs">bowfin run</code>.</span></li>
               <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>One source of truth:</strong> every shipped capability and open limitation lives in <a href="https://github.com/gregkrsak/bowfin" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-cyan);">github.com/gregkrsak/bowfin</a>.</span></li>
             </ul>
@@ -546,22 +546,39 @@ known:
             </div>
 
             <!-- OS-Specific One-Time Prerequisites & PATH Guidance -->
-            <div id="install-prereq-box" class="elevated-card rounded-xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            <div id="install-prereq-box" class="elevated-card rounded-xl p-4 sm:p-5 space-y-4 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
               <!-- Populated dynamically per OS by app.js (with static macOS default) -->
-              <div class="font-semibold" style="color: var(--text-primary);">One-time setup (if you don't already have Apple's C linker and Rust):</div>
-              <ol class="space-y-2">
-                <li><strong>1. C linker:</strong> Run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">xcode-select --install</code> (if macOS says Command Line Tools are already installed, you're set).</li>
-                <li><strong>2. Official Rust manager (<code class="font-mono text-xs">rustup</code>):</strong> Run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code>, press <strong>Return</strong> for option <code class="font-mono text-xs">1</code>, then put Cargo on your <code class="font-mono text-xs">zsh</code> <code class="font-mono text-xs">PATH</code>: <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">echo 'export PATH="$HOME/.cargo/bin:$PATH"' &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc</code></li>
-              </ol>
+              <div class="font-semibold" style="color: var(--text-primary);">One-time setup (skip anything you already have):</div>
+              <div class="space-y-2">
+                <div><strong>1. Install Apple's free developer tools</strong> (if macOS says they're already installed, you're set):</div>
+                <div class="code-panel rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">
+                  <code class="font-mono text-xs text-cyanbow overflow-x-auto whitespace-pre">xcode-select --install</code>
+                  <button type="button" data-copy-cmd="xcode-select --install" class="shrink-0 px-2.5 py-1 rounded-md text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy</button>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div><strong>2. Install Rust</strong> (the tool that builds Bowfin for now). Paste this and press <strong>Return</strong> when asked:</div>
+                <div class="code-panel rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">
+                  <code class="font-mono text-xs text-cyanbow overflow-x-auto whitespace-pre">curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code>
+                  <button type="button" data-copy-cmd="curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh" class="shrink-0 px-2.5 py-1 rounded-md text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy</button>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div><strong>3. Let your terminal find Rust right away:</strong></div>
+                <div class="code-panel rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">
+                  <code class="font-mono text-xs text-cyanbow overflow-x-auto whitespace-pre">echo 'export PATH="$HOME/.cargo/bin:$PATH"' &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc</code>
+                  <button type="button" data-copy-cmd="echo 'export PATH=&quot;$HOME/.cargo/bin:$PATH&quot;' &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc" class="shrink-0 px-2.5 py-1 rounded-md text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy</button>
+                </div>
+              </div>
             </div>
 
             <p id="install-plain-english" class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-              Now paste this command to install Bowfin's pinned <code class="font-mono text-xs">1.80.0</code> Rust toolchain and build the standalone <code class="font-mono text-xs">bowfin</code> <code class="font-mono text-xs">0.0.1</code> binary (takes 1–3 minutes the first time):
+              Now paste this command to build and install Bowfin <code class="font-mono text-xs">0.0.1</code> (takes 1–3 minutes the first time):
             </p>
 
             <!-- Primary Working 0.0.1 Copy Box -->
             <div class="code-panel rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <pre id="install-cmd-text" class="font-mono text-xs sm:text-sm text-cyanbow whitespace-pre-wrap break-all">rustup toolchain install 1.80.0
+              <pre id="install-cmd-text" class="font-mono text-xs sm:text-sm text-cyanbow overflow-x-auto whitespace-pre min-w-0 flex-1">rustup toolchain install 1.80.0
 cargo +1.80.0 install --git https://github.com/gregkrsak/bowfin --locked --bin bowfin</pre>
               <button type="button" id="copy-install-btn" class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors" style="background-color: #42DEEE; color: #081016;">
                 Copy command
@@ -569,10 +586,16 @@ cargo +1.80.0 install --git https://github.com/gregkrsak/bowfin --locked --bin b
             </div>
 
             <!-- Quick version check + optional full repo clone -->
-            <div class="space-y-2.5">
-              <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
-                Check that it worked by running <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-elevated);">bowfin --version</code> — you should see <code class="font-mono text-xs">bowfin 0.0.1 (vertical-slice prototype)</code>.
-              </p>
+            <div class="space-y-3">
+              <div class="space-y-2">
+                <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+                  Check that it worked—you should see <code class="font-mono text-xs">bowfin 0.0.1 (vertical-slice prototype)</code>:
+                </p>
+                <div class="code-panel rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">
+                  <code class="font-mono text-xs text-cyanbow">bowfin --version</code>
+                  <button type="button" data-copy-cmd="bowfin --version" class="shrink-0 px-2.5 py-1 rounded-md text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy</button>
+                </div>
+              </div>
 
               <div id="source-fallback-wrapper">
                 <button type="button" id="toggle-source-fallback" aria-expanded="false" aria-controls="source-fallback-panel" class="text-xs font-mono font-semibold flex items-center gap-1.5 py-1" style="color: var(--accent-blue);">
@@ -580,7 +603,7 @@ cargo +1.80.0 install --git https://github.com/gregkrsak/bowfin --locked --bin b
                   <span>Want all 75 example programs locally? Clone and install from the repo instead</span>
                 </button>
                 <div id="source-fallback-panel" class="hidden mt-2.5 code-panel rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <pre id="source-cmd-text" class="font-mono text-xs text-muted whitespace-pre-wrap break-all">git clone https://github.com/gregkrsak/bowfin.git
+                  <pre id="source-cmd-text" class="font-mono text-xs text-muted overflow-x-auto whitespace-pre min-w-0 flex-1">git clone https://github.com/gregkrsak/bowfin.git
 cd bowfin
 cargo install --locked --path compiler --bin bowfin</pre>
                   <button type="button" id="copy-source-btn" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy</button>
@@ -613,20 +636,20 @@ cargo install --locked --path compiler --bin bowfin</pre>
                   <button type="button" id="copy-first-btn" class="px-2.5 py-1 rounded-md text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy file text</button>
                 </div>
               </div>
-              <pre class="p-4 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto"><code id="first-program-code"><span class="tok-comment">// First Bowfin program: model a bounded 0..100 battery percentage and let</span>
-<span class="tok-comment">// `bowfin verify` prove the `consume` contract before any code can run.</span>
+              <pre class="p-4 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto"><code id="first-program-code"><span class="tok-comment">// Your first Bowfin program: model a battery from 0% to 100%</span>
+<span class="tok-comment">// and let Bowfin check the math before the program ever runs.</span>
 
-<span class="tok-comment">// Percent restricts charge values to the inclusive integer domain 0..100.</span>
+<span class="tok-comment">// A Percent can only be a whole number from 0 through 100.</span>
 <span class="tok-kw">type</span> <span class="tok-type">Percent</span> = <span class="tok-kw">range</span> <span class="tok-num">0..100</span>;
 
-<span class="tok-comment">// Battery holds its current charge inside that bounded Percent domain.</span>
+<span class="tok-comment">// A Battery stores its current charge as a Percent.</span>
 <span class="tok-kw">record</span> <span class="tok-type">Battery</span> {
     charge: <span class="tok-type">Percent</span>
 }
 
-<span class="tok-comment">// Subtract `amount` from `battery`: `requires` obligates every caller to keep</span>
-<span class="tok-comment">// `amount` within `battery.charge`, and `ensures` proves the remaining charge</span>
-<span class="tok-comment">// equals `old(battery.charge) - amount` with no integer underflow.</span>
+<span class="tok-comment">// Use some battery charge. Bowfin proves two rules up front:</span>
+<span class="tok-comment">// you cannot spend more charge than the battery has left,</span>
+<span class="tok-comment">// and the new charge always equals the old charge minus amount.</span>
 <span class="tok-contract">verified</span> <span class="tok-kw">function</span> <span class="tok-fn">consume</span>(battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>, amount: <span class="tok-type">Percent</span>)
     <span class="tok-contract">requires</span> amount &lt;= battery.charge
     <span class="tok-contract">ensures</span> battery.charge == <span class="tok-fn">old</span>(battery.charge) - amount
@@ -634,8 +657,8 @@ cargo install --locked --path compiler --bin bowfin</pre>
     battery.charge -= amount;
 }
 
-<span class="tok-comment">// Top-level call harness: start a mutable battery at 80% and test a draw.</span>
-<span class="tok-comment">// Try changing 50 to 90 and re-running `bowfin verify first.bow`.</span>
+<span class="tok-comment">// Start a battery at 80% and use 50%.</span>
+<span class="tok-comment">// Try changing 50 to 90 and running bowfin verify first.bow again.</span>
 <span class="tok-kw">let</span> <span class="tok-kw">mutable</span> battery = <span class="tok-type">Battery</span> { charge: <span class="tok-num">80</span> };
 <span class="tok-fn">consume</span>(&amp;<span class="tok-kw">mutable</span> battery, <span id="first-prog-amount" class="tok-num">50</span>);</code></pre>
               <div class="px-4 py-2 border-t border-hairline/70 bg-[#0B101C] text-[11px] font-mono text-muted flex flex-wrap items-center justify-between gap-2">
@@ -681,7 +704,7 @@ cargo install --locked --path compiler --bin bowfin</pre>
         <div class="surface-card rounded-2xl p-6 sm:p-7 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div class="text-xs font-mono uppercase tracking-wider" style="color: var(--accent-cyan);">Syntax &amp; Readability · Amended BD-014</div>
+              <div class="text-xs font-mono uppercase tracking-wider" style="color: var(--accent-cyan);">Syntax &amp; Readability</div>
               <h2 class="text-lg sm:text-xl font-bold mt-0.5" style="color: var(--text-primary);">Explicit canonical spelling, Rust-style aliases welcome</h2>
               <p class="text-sm mt-1" style="color: var(--text-secondary);">
                 Bowfin defaults to plain English keywords in public code and docs, while accepting compact Rust-style aliases with identical semantics.
@@ -695,37 +718,40 @@ cargo install --locked --path compiler --bin bowfin</pre>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             <div class="lg:col-span-7 code-panel rounded-xl p-4 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto">
-              <pre id="bd014-code-block"><span class="tok-comment">// Amended BD-014 example: canonical explicit Bowfin keywords (`function`,</span>
-<span class="tok-comment">// `mutable`, `&amp;mutable`, `Error`) compile to the exact same AST and proof</span>
-<span class="tok-comment">// obligations as their compact Rust-style aliases.</span>
+              <pre id="bd014-code-block"><span class="tok-comment">// Canonical explicit Bowfin keywords (function, mutable,</span>
+<span class="tok-comment">// &amp;mutable, Error) compile to the exact same program and</span>
+<span class="tok-comment">// proofs as their compact Rust-style aliases.</span>
 
-<span class="tok-comment">// Percent constrains battery charge values to 0 through 100 inclusive.</span>
+<span class="tok-comment">// Percent allows charge values from 0 through 100.</span>
 <span class="tok-kw">type</span> <span class="tok-type">Percent</span> = <span class="tok-kw">range</span> <span class="tok-num">0..100</span>;
 
-<span class="tok-comment">// FaultCode names recoverable low-charge status codes from 1 through 3.</span>
+<span class="tok-comment">// FaultCode names low-charge status codes from 1 to 3.</span>
 <span class="tok-kw">type</span> <span class="tok-type">FaultCode</span> = <span class="tok-kw">range</span> <span class="tok-num">1..3</span>;
 
-<span class="tok-comment">// Battery stores its remaining charge in the bounded Percent domain.</span>
+<span class="tok-comment">// Battery stores its remaining charge as a Percent.</span>
 <span class="tok-kw">record</span> <span class="tok-type">Battery</span> {
     charge: <span class="tok-type">Percent</span>
 }
 
-<span class="tok-comment">// Statically verified drain: `requires` ensures enough charge is stored, and</span>
-<span class="tok-comment">// `ensures` proves the new charge equals `old(battery.charge) - amount`.</span>
-<span class="tok-contract">verified</span> <span class="tok-kw">function</span> <span class="tok-fn">drain</span>(battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>, amount: <span class="tok-type">Percent</span>)
+<span class="tok-comment">// Verified drain: requires enough charge up front, and</span>
+<span class="tok-comment">// ensures the remaining charge matches exact subtraction.</span>
+<span class="tok-contract">verified</span> <span class="tok-kw">function</span> <span class="tok-fn">drain</span>(
+    battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>,
+    amount: <span class="tok-type">Percent</span>
+)
     <span class="tok-contract">requires</span> amount &lt;= battery.charge
     <span class="tok-contract">ensures</span> battery.charge == <span class="tok-fn">old</span>(battery.charge) - amount
 {
     battery.charge -= amount;
 }
 
-<span class="tok-comment">// Ordinary function checking a reserve floor and returning `Ok` or `Error`.</span>
+<span class="tok-comment">// Check a reserve floor and return Ok or Error.</span>
 <span class="tok-kw">function</span> <span class="tok-fn">reserve_check</span>(
     battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>,
     floor: <span class="tok-type">Percent</span>,
     code: <span class="tok-type">FaultCode</span>
 ) -&gt; <span class="tok-type">Result</span>&lt;success: <span class="tok-type">Percent</span>, failure: <span class="tok-type">FaultCode</span>&gt; {
-    <span class="tok-comment">// Copy the current bounded charge into a local mutable variable.</span>
+    <span class="tok-comment">// Copy the current charge into a mutable local.</span>
     <span class="tok-kw">let</span> <span class="tok-kw">mutable</span> current = battery.charge;
     <span class="tok-kw">if</span> current &lt;= floor {
         <span class="tok-kw">return</span> <span class="tok-fn">Error</span>(code);
@@ -745,7 +771,7 @@ cargo install --locked --path compiler --bin bowfin</pre>
                   </div>
                 </div>
                 <div class="space-y-1.5 pt-2.5 border-t" style="border-color: var(--border-hairline);">
-                  <div class="text-[11px] font-mono font-semibold" style="color: var(--accent-amber);">Accepted in BD-014 (grammar landing with modules/constants)</div>
+                  <div class="text-[11px] font-mono font-semibold" style="color: var(--accent-amber);">Planned (landing with modules and constants)</div>
                   <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 font-mono text-xs">
                     <div style="color: var(--text-primary);">public</div><div style="color: var(--text-secondary);">pub</div>
                     <div style="color: var(--text-primary);">module</div><div style="color: var(--text-secondary);">mod</div>
@@ -783,8 +809,8 @@ cargo install --locked --path compiler --bin bowfin</pre>
     <section id="view-roadmap" class="view-section">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
         <div class="space-y-3 max-w-3xl">
-          <div class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-blue);">Authoritative Progression · docs/TARGET_ROADMAP.md</div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);">7-Target Native Roadmap</h1>
+          <div class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-blue);">Authoritative Target Progression</div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);">8-Target Native Roadmap</h1>
           <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
             A directional roadmap—not a platform-support commitment or certification claim. Every target requires its own design freeze, implementation evidence, independent review, and human acceptance.
           </p>
@@ -803,13 +829,13 @@ cargo install --locked --path compiler --bin bowfin</pre>
 
         <!-- Filter Bar -->
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-target-filter="all" aria-pressed="true" class="target-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border" style="background-color: #42DEEE; border-color: #42DEEE; color: #081016;">All 7 Targets</button>
-          <button type="button" data-target-filter="hosted" aria-pressed="false" class="target-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Hosted (3)</button>
+          <button type="button" data-target-filter="all" aria-pressed="true" class="target-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border" style="background-color: #42DEEE; border-color: #42DEEE; color: #081016;">All 8 Targets</button>
+          <button type="button" data-target-filter="hosted" aria-pressed="false" class="target-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Hosted (4)</button>
           <button type="button" data-target-filter="freestanding" aria-pressed="false" class="target-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Freestanding (2)</button>
           <button type="button" data-target-filter="aerospace" aria-pressed="false" class="target-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Aerospace (2)</button>
         </div>
 
-        <!-- 7-Target Grid + Detail Inspector -->
+        <!-- 8-Target Grid + Detail Inspector -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div id="targets-list" class="lg:col-span-7 space-y-3">
             <!-- Populated by JS -->
@@ -825,7 +851,7 @@ cargo install --locked --path compiler --bin bowfin</pre>
               <div class="text-xs font-mono uppercase tracking-wider" style="color: var(--text-muted);">Explicitly Deferred</div>
               <div class="font-semibold text-sm" style="color: var(--text-primary);">MSP430 (16-bit ultra-low-power)</div>
               <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                Retained as an optional future stress-test candidate, intentionally excluded from #1–#7 due to upstream LLVM MSP430 maturity limits and permanent 16-bit pointer compiler complexity.
+                Retained as an optional future stress-test candidate, intentionally excluded from #1–#8 due to upstream LLVM MSP430 maturity limits and permanent 16-bit pointer compiler complexity.
               </p>
             </div>
           </div>
@@ -842,6 +868,10 @@ cargo install --locked --path compiler --bin bowfin</pre>
             <div>
               <h3 class="font-semibold mb-1" style="color: var(--text-primary);">Bounded execution is not automatic hard real-time.</h3>
               <p>Configured fuel and work bounds do not by themselves establish worst-case execution time (WCET) on specific hardware pipelines, caches, or interrupt schedules.</p>
+            </div>
+            <div class="md:col-span-2">
+              <h3 class="font-semibold mb-1" style="color: var(--text-primary);">Apple Clang on Darwin is not a non-LLVM backend proof.</h3>
+              <p>On <code class="font-mono text-xs">#5 aarch64-apple-darwin</code>, compiling emitted Restricted C17 with Apple Command Line Tools (<code class="font-mono text-xs">cc</code>) verifies C17 lowering, Darwin ABI, Mach-O linking, and ad-hoc <code class="font-mono text-xs">codesign</code> parity; ARM64 non-LLVM backend independence is proven on <code class="font-mono text-xs">#4 aarch64-unknown-linux-gnu</code> using authentic GNU <code class="font-mono text-xs">gcc</code>.</p>
             </div>
           </div>
         </div>
