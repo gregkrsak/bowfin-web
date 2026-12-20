@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>404 — This page has been canned | Bowfin</title>
+  <meta name="description" content="404 — The compiler checked the label. The verifier checked the can. The fish was unavailable for comment." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #02050B;
+      color: #F2F5FB;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-404 {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: #02050B;
+    }
+
+    /* Desktop full-bleed Smoked Bowfin art backdrop */
+    .stage-404-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('/assets/404-smoked-bowfin.jpg');
+      background-size: cover;
+      background-position: 68% center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    .stage-404-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(2, 5, 11, 0.80) 0%,
+        rgba(2, 5, 11, 0.56) 36%,
+        rgba(2, 5, 11, 0.14) 58%,
+        rgba(2, 5, 11, 0.00) 74%
+      );
+      pointer-events: none;
+    }
+
+    .stage-404-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 2.5rem clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .copy-col {
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      margin-bottom: 2.5rem;
+      border-radius: 0.75rem;
+    }
+
+    .brand-link img {
+      width: 112px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 18px rgba(28, 232, 246, 0.25));
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .brand-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: #B4C2D6;
+      letter-spacing: 0.01em;
+    }
+
+    .code-404 {
+      font-size: clamp(4.75rem, 8.5vw, 6.75rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: #D2F6FB;
+      margin: 0 0 0.7rem 0;
+    }
+
+    .accent-bar {
+      width: 46px;
+      height: 3px;
+      border-radius: 999px;
+      background-color: #1CE8F6;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 0 14px rgba(28, 232, 246, 0.55);
+    }
+
+    .headline-404 {
+      font-size: clamp(2rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin: 0 0 1rem 0;
+    }
+
+    .poem-404 {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: #CFDCEB;
+      margin: 0 0 1.85rem 0;
+    }
+
+    .poem-404 span {
+      display: block;
+    }
+
+    .mobile-can-wrap {
+      display: none;
+    }
+
+    .actions-404 {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .btn-primary-404 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.95rem 1.35rem;
+      border-radius: 0.7rem;
+      background-color: #1AE8F7;
+      color: #041017;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 28px rgba(26, 232, 247, 0.30);
+      transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary-404:hover {
+      background-color: #5CF1FC;
+      box-shadow: 0 0 34px rgba(26, 232, 247, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-row {
+      display: grid;
+      grid-template-columns: 1.28fr 1fr;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .btn-outline-404 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 0.95rem;
+      border-radius: 0.65rem;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      background-color: rgba(4, 10, 20, 0.42);
+      color: #F2F5FB;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-outline-404:hover {
+      border-color: #1AE8F7;
+      background-color: rgba(26, 232, 247, 0.10);
+      color: #FFFFFF;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #1AE8F7;
+      outline-offset: 3px;
+    }
+
+    /* Mobile layout matching 404-concept-accepted-mobile.jpg */
+    @media (max-width: 899px) {
+      .stage-404 {
+        align-items: flex-start;
+      }
+
+      .stage-404-bg,
+      .stage-404-scrim {
+        display: none;
+      }
+
+      .stage-404-inner {
+        padding: 1.75rem 1.35rem 2.5rem;
+      }
+
+      .copy-col {
+        max-width: 460px;
+        margin: 0 auto;
+        align-items: stretch;
+      }
+
+      .brand-link {
+        align-self: center;
+        margin-bottom: 1.35rem;
+      }
+
+      .brand-link img {
+        width: 96px;
+      }
+
+      .brand-name {
+        font-size: 1.4rem;
+      }
+
+      .poem-404 {
+        margin-bottom: 0.75rem;
+      }
+
+      .mobile-can-wrap {
+        display: block;
+        margin: 0.25rem -1.35rem 1.25rem;
+        overflow: hidden;
+      }
+
+      .mobile-can-wrap img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .actions-404 {
+        max-width: none;
+      }
+
+      .btn-primary-404 {
+        justify-content: center;
+        gap: 0.85rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-primary-404,
+      .btn-outline-404 {
+        transition: none;
+      }
+      .btn-primary-404:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage-404">
+    <div class="stage-404-bg" aria-hidden="true"></div>
+    <div class="stage-404-scrim" aria-hidden="true"></div>
+
+    <div class="stage-404-inner">
+      <div class="copy-col">
+        <a href="/" class="brand-link" aria-label="Bowfin — Return to home">
+          <img src="/assets/bowfin-fish-sm.png" alt="" width="112" height="58" />
+          <span class="brand-wordmark">
+            <span class="brand-name">BOWFIN</span>
+            <span class="brand-tag">Systems programming you can reason about.</span>
+          </span>
+        </a>
+
+        <div class="code-404" aria-hidden="true">404</div>
+        <div class="accent-bar" aria-hidden="true"></div>
+
+        <h1 class="headline-404">This page has been<br />canned.</h1>
+
+        <p class="poem-404">
+          <span>The compiler checked the label.</span>
+          <span>The verifier checked the can.</span>
+          <span>The fish was unavailable for comment.</span>
+        </p>
+
+        <div class="mobile-can-wrap">
+          <img src="/assets/404-smoked-bowfin-mobile.jpg" alt="An open weathered tin can labeled 404 BRAND SMOKED BOWFIN, NET CONTENTS: NOT FOUND, with a wisp of smoke rising from inside." />
+        </div>
+
+        <nav class="actions-404" aria-label="Recovery navigation">
+          <a href="/" class="btn-primary-404">
+            <span>Return to known waters</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <div class="btn-secondary-row">
+            <a href="/#start" class="btn-outline-404">Read the documentation</a>
+            <a href="https://github.com/gregkrsak/bowfin" target="_blank" rel="noopener noreferrer" class="btn-outline-404">Visit GitHub</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
