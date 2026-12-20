@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>SECOND.EXE — Bowfin Crew Presents Second Reality Check</title>
+  <meta name="description" content="386 required. FPU optional. Explicit trust mandatory. The future has boundaries." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <style>
+    /* Reset box sizing so the viewport stays cleanly bounded on every screen. */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* Full-black DOS CRT canvas with zero unexpected scrollbars. */
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #000000;
+      color: #d7e3ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Center the VGA splash artwork cleanly in the viewport. */
+    .crt-stage {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    /* Frame the splash screen with a subtle cyan-violet CRT edge glow. */
+    .crt-frame {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      max-width: 1120px;
+      border: 1px solid rgba(103, 184, 255, 0.28);
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #000000;
+      box-shadow: 0 0 40px rgba(45, 110, 255, 0.22), 0 18px 48px rgba(0, 0, 0, 0.85);
+    }
+
+    .crt-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Invisible interactive hotspot aligned directly over the bottom copperbar. */
+    .copperbar-link {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 9.5%;
+      min-height: 44px;
+      display: block;
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .copperbar-link:focus-visible {
+      outline: 2px solid #ffb347;
+      outline-offset: -2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="crt-stage">
+    <figure class="crt-frame">
+      <img
+        src="/assets/second-reality.jpg"
+        width="1586"
+        height="992"
+        alt="Retro DOS VGA demoscene splash screen reading C:\BOWFIN>SECOND.EXE — Bowfin Crew Presents Second Reality Check, featuring a wireframe bowfin morphing into a low-poly Gouraud-shaded bowfin swimming out of a checkerboard tunnel past a spinning tesseract and voxel mountains, with text: 386 Required, FPU Optional, Explicit Trust Mandatory, Best Viewed in Netscape 4.04, The Future Has Boundaries, ESC to Return to Known Waters, Code: Bowfin, GFX: 404 Brand, Music: Not Found, No Grues."
+      />
+      <a class="copperbar-link" href="/" aria-label="Return to known waters (Bowfin home)"></a>
+    </figure>
+  </main>
+  <script src="/second-reality/second-reality.js" defer></script>
+</body>
+</html>
