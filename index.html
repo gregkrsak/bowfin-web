@@ -8,16 +8,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
-  <title>Bowfin — Systems programming you can reason about</title>
-  <meta name="description" content="Bowfin is a systems programming language that treats memory safety as the beginning of the argument—combining ownership, domain ranges, first-class contracts, explicit effects, and incremental formal verification." />
+  <title>Bowfin: Systems programming you can reason about</title>
+  <meta name="description" content="Bowfin is a systems programming language that treats memory safety as the beginning of the argument, combining ownership, domain ranges, first-class contracts, explicit effects, and incremental formal verification." />
   <link rel="canonical" href="https://bowfin-lang.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bowfin-lang.com/" />
-  <meta property="og:title" content="Bowfin — Systems programming you can reason about" />
+  <meta property="og:title" content="Bowfin: Systems programming you can reason about" />
   <meta property="og:description" content="Ownership, domain ranges, first-class contracts, explicit effects, and incremental verification in one systems language." />
   <meta property="og:image" content="https://bowfin-lang.com/assets/og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Bowfin — Systems programming you can reason about" />
+  <meta name="twitter:title" content="Bowfin: Systems programming you can reason about" />
   <meta name="twitter:description" content="Ownership, domain ranges, first-class contracts, explicit effects, and incremental verification in one systems language." />
   <meta name="twitter:image" content="https://bowfin-lang.com/assets/og-card.jpg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
@@ -75,7 +75,7 @@
 
   <main id="main-content" tabindex="-1" class="flex-1">
 
-    <!-- ==================== VIEW 1: HOME (DIRECTION 2 — DEPTH CURRENT) ==================== -->
+    <!-- ==================== VIEW 1: HOME (DIRECTION 2: DEPTH CURRENT) ==================== -->
     <section id="view-home" class="view-section active relative overflow-hidden">
 
       <!-- HERO: Sunlit Surface → Luminous Floating Bowfin → Wordmark -->
@@ -123,7 +123,7 @@
               Reasoning at the boundary.
             </h2>
             <p class="text-sm sm:text-base leading-relaxed text-[#C8D6E8]">
-              Bowfin is a systems programming language that treats memory safety as the beginning of the argument—making boundaries visible, enabling rigorous reasoning about behavior, and using explicit trust where it is needed.
+              Bowfin is a systems programming language that treats memory safety as the beginning of the argument, making boundaries visible, enabling rigorous reasoning about behavior, and using explicit trust where it is needed.
             </p>
           </div>
         </div>
@@ -271,7 +271,7 @@
 
               <!-- Dynamic Rung Explainer -->
               <div class="surface-card rounded-xl p-4 text-xs leading-relaxed" style="color: var(--text-secondary);">
-                <div id="rung-detail-title" class="font-mono font-semibold mb-1" style="color: var(--accent-violet);">VERIFIED — Static Proof</div>
+                <div id="rung-detail-title" class="font-mono font-semibold mb-1" style="color: var(--accent-violet);">VERIFIED: Static Proof</div>
                 <p id="rung-detail-desc">Shown on the right in <code class="font-mono">examples/battery.bow</code>: the verifier proves <code class="font-mono">requires</code> and <code class="font-mono">ensures</code> before the binary ever runs.</p>
               </div>
 
@@ -335,7 +335,7 @@
 <span class="code-line interactive" data-part="body">}</span></code></pre>
                 <!-- Plain-English Explanation Strip -->
                 <div class="px-5 py-4 border-t border-hairline/70 bg-[#0B101C]">
-                  <div class="text-[11px] font-mono uppercase tracking-wider text-cyanbow mb-1" id="part-title">1. Domain Range Type — type Percent = range 0..100;</div>
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-cyanbow mb-1" id="part-title">1. Domain Range Type: type Percent = range 0..100;</div>
                   <p class="text-xs sm:text-sm text-muted leading-relaxed" id="part-desc">
                     Instead of using a raw integer and hoping nobody passes -5 or 140, you teach the compiler what a valid percentage actually is. Anything outside 0..100 is impossible for a Percent value.
                   </p>
@@ -434,7 +434,7 @@ known:
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div class="space-y-1.5">
             <div class="w-9 h-[2.5px] rounded-full bg-amberbow"></div>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--text-primary);">What works today—and where the line stops</h2>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--text-primary);">What works today, and where the line stops</h2>
           </div>
           <button type="button" id="home-to-roadmap-btn" class="text-xs font-mono font-semibold self-start sm:self-auto" style="color: var(--accent-cyan);">
             View the 8-Target Native Roadmap →
@@ -507,7 +507,7 @@ known:
           <div class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-cyan);">Human-First Quickstart</div>
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);">Start with Bowfin in 5 minutes</h1>
           <p class="text-base leading-relaxed max-w-2xl" style="color: var(--text-secondary);">
-            Pick your computer below. We'll walk you from opening your terminal all the way to installing Bowfin <code class="font-mono text-xs">0.0.1</code> and proving your first verified program—no archive files to unpack.
+            Pick your computer below. We'll walk you from opening your terminal all the way to installing Bowfin <code class="font-mono text-xs">0.0.1</code> and proving your first verified program, with no archive files to unpack.
           </p>
         </div>
 
@@ -520,7 +520,7 @@ known:
 
         <!-- OS Tabpanel wrapping Steps 1, 2, and 3 -->
         <div id="os-guide-tabpanel" role="tabpanel" aria-labelledby="os-tab-mac" class="space-y-8">
-          <!-- Step 1: Before You Start — Open Your Terminal -->
+          <!-- Step 1: Before You Start (Open Your Terminal) -->
           <div class="surface-card rounded-2xl p-6 sm:p-7 space-y-4">
             <div class="flex items-center gap-3">
               <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold" style="background-color: color-mix(in srgb, var(--accent-cyan) 14%, transparent); color: var(--accent-cyan);">1</span>
@@ -592,7 +592,7 @@ cargo +1.80.0 install --git https://github.com/gregkrsak/bowfin --locked --bin b
             <div class="space-y-3">
               <div class="space-y-2">
                 <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
-                  Check that it worked—you should see <code class="font-mono text-xs">bowfin 0.0.1 (vertical-slice prototype)</code>:
+                  Check that it worked. You should see <code class="font-mono text-xs">bowfin 0.0.1 (vertical-slice prototype)</code>:
                 </p>
                 <div class="code-panel rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">
                   <code class="font-mono text-xs text-cyanbow">bowfin --version</code>
@@ -616,7 +616,7 @@ cargo install --locked --path compiler --bin bowfin</pre>
 
             <!-- Non-Copyable Roadmap Callout for Prebuilt Installer (#168) -->
             <div id="install-honest-note" class="rounded-xl p-4 text-xs sm:text-sm leading-relaxed border" style="background-color: color-mix(in srgb, var(--accent-amber) 10%, transparent); border-color: color-mix(in srgb, var(--accent-amber) 34%, transparent); color: var(--text-secondary);">
-              <strong style="color: var(--accent-amber);">Coming next: one-line prebuilt installer</strong> — Standalone prebuilt <code class="font-mono text-xs">bowfin</code> binaries for macOS and Linux (requiring zero Rust or C-linker setup) are tracked in <a href="https://github.com/gregkrsak/bowfin/issues/168" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-cyan);">GitHub Issue #168</a>. Windows remains on local <code class="font-mono text-xs">cargo install</code> until signed releases ship so newcomers never hit SmartScreen warnings.
+              <strong style="color: var(--accent-amber);">Coming next: one-line prebuilt installer.</strong> Standalone prebuilt <code class="font-mono text-xs">bowfin</code> binaries for macOS and Linux (requiring zero Rust or C-linker setup) are tracked in <a href="https://github.com/gregkrsak/bowfin/issues/168" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-cyan);">GitHub Issue #168</a>. Windows remains on local <code class="font-mono text-xs">cargo install</code> until signed releases ship so newcomers never hit SmartScreen warnings.
             </div>
           </div>
 
@@ -699,7 +699,7 @@ cargo install --locked --path compiler --bin bowfin</pre>
           <div class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-violet);">Peer Guide</div>
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);">Coming to Bowfin from Rust</h1>
           <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
-            Bowfin's prototype compiler is written in Rust, and if you write Rust you'll feel at home on day one. Still, Bowfin is not Rust—it does not inherit Rust semantics without an explicit Bowfin design decision.
+            Bowfin's prototype compiler is written in Rust, and if you write Rust you'll feel at home on day one. Still, Bowfin is not Rust. It does not inherit Rust semantics without an explicit Bowfin design decision.
           </p>
         </div>
 
@@ -815,7 +815,7 @@ cargo install --locked --path compiler --bin bowfin</pre>
           <div class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-blue);">Authoritative Target Progression</div>
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);">8-Target Native Roadmap</h1>
           <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
-            A directional roadmap—not a platform-support commitment or certification claim. Every target requires its own design freeze, implementation evidence, independent review, and human acceptance.
+            A directional roadmap, not a platform-support commitment or certification claim. Every target requires its own design freeze, implementation evidence, independent review, and human acceptance.
           </p>
         </div>
 
@@ -866,7 +866,7 @@ cargo install --locked --path compiler --bin bowfin</pre>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed" style="color: var(--text-secondary);">
             <div>
               <h3 class="font-semibold mb-1" style="color: var(--text-primary);">Simulator and FPGA proof is not flight certification.</h3>
-              <p>Passing open CI on <code class="font-mono text-xs">qemu-system-sparc</code>, RTEMS SIS, <code class="font-mono text-xs">qemu-system-riscv64</code>, or a commercial FPGA verifies compiler and runtime behavior on that execution model—it never implies rad-hard silicon validation or DO-178C / NPR 7150.2 / ARINC 653 certification.</p>
+              <p>Passing open CI on <code class="font-mono text-xs">qemu-system-sparc</code>, RTEMS SIS, <code class="font-mono text-xs">qemu-system-riscv64</code>, or a commercial FPGA verifies compiler and runtime behavior on that execution model. It never implies rad-hard silicon validation or DO-178C / NPR 7150.2 / ARINC 653 certification.</p>
             </div>
             <div>
               <h3 class="font-semibold mb-1" style="color: var(--text-primary);">Bounded execution is not automatic hard real-time.</h3>
