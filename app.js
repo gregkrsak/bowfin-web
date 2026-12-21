@@ -29,19 +29,19 @@
 
   const BATTERY_PARTS = {
     percent: {
-      title: '1. Domain Range Type — type Percent = range 0..100;',
+      title: '1. Domain Range Type: type Percent = range 0..100;',
       desc: 'Instead of using a raw integer and hoping nobody passes -5 or 140, you teach the compiler what a valid percentage actually is. Anything outside 0..100 is impossible for a Percent value.'
     },
     record: {
-      title: '2. Bounded Record — record Battery { charge: Percent }',
+      title: '2. Bounded Record: record Battery { charge: Percent }',
       desc: 'Every Battery carries that domain guarantee inside its field type. You do not need defensive runtime checks scattered across every caller.'
     },
     contract: {
-      title: '3. First-Class Contract — verified function + requires / ensures',
+      title: '3. First-Class Contract: verified function + requires / ensures',
       desc: 'Marking a function verified asks the compiler to prove two things statically: callers must supply an amount that fits within battery.charge, and the body must leave exactly old(battery.charge) - amount behind.'
     },
     body: {
-      title: '4. Ordinary Systems Code — battery.charge -= amount;',
+      title: '4. Ordinary Systems Code: battery.charge -= amount;',
       desc: 'Inside the body, you write clean, direct systems code. Because the precondition guarantees amount <= battery.charge, subtraction can never underflow out of 0..100.'
     }
   };
@@ -49,17 +49,17 @@
   const ASSURANCE_RUNGS = {
     safe: {
       color: 'var(--accent-cyan)',
-      title: 'SAFE — Ownership + Memory Safety',
+      title: 'SAFE: Ownership + Memory Safety',
       desc: 'Every ordinary Bowfin function starts here: single-owner moves, path-sensitive borrows, domain range types, and deterministic cleanup with zero garbage collector.'
     },
     checked: {
       color: 'var(--accent-blue)',
-      title: 'CHECKED — Contracts Enforced',
+      title: 'CHECKED: Contracts Enforced',
       desc: 'Add requires and ensures contracts where invariants matter, enforcing them cleanly at runtime boundaries without paying full formal-proof ceremony up front.'
     },
     verified: {
       color: 'var(--accent-violet)',
-      title: 'VERIFIED — Static Proof',
+      title: 'VERIFIED: Static Proof',
       desc: 'Shown on the right in examples/battery.bow: the verifier proves requires and ensures before the binary ever runs, rejecting invalid callers at compile time.'
     }
   };
@@ -292,7 +292,7 @@
       category: 'transfers',
       tag: 'Transfers Directly',
       title: 'Explicit Result error handling',
-      body: 'Recoverable failures travel in Result values that must be handled or propagated—no hidden exceptions.'
+      body: 'Recoverable failures travel in Result values that must be handled or propagated, with no hidden exceptions.'
     },
     {
       category: 'transfers',
@@ -310,7 +310,7 @@
       category: 'different',
       tag: 'Different by Design',
       title: 'Built-in contracts & safe → verified',
-      body: 'Preconditions (requires) and postconditions (ensures) are part of the core language—not external macros or bolt-on crates.'
+      body: 'Preconditions (requires) and postconditions (ensures) are part of the core language, not external macros or bolt-on crates.'
     },
     {
       category: 'different',
@@ -322,7 +322,7 @@
       category: 'different',
       tag: 'Different by Design',
       title: 'Visible trust boundaries',
-      body: 'Bowfin explicitly separates known, proved, trusted, and unsafe claims—so you always know where mechanical proof stops and human trust begins.'
+      body: 'Bowfin explicitly separates known, proved, trusted, and unsafe claims, so you always know where mechanical proof stops and human trust begins.'
     }
   ];
 
@@ -458,7 +458,7 @@
       document.execCommand('copy');
       showToast(label || 'Copied to clipboard');
     } catch (err) {
-      showToast('Copy failed — please select text manually');
+      showToast('Copy failed. Please select text manually.');
     }
     document.body.removeChild(ta);
   }

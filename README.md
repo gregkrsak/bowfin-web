@@ -1,17 +1,17 @@
 # bowfin-web
 
-Static website for **Bowfin** (`bowfin-lang.com`) — *Systems programming you can reason about.*
+Static website for **Bowfin** (`bowfin-lang.com`): *Systems programming you can reason about.*
 
 Zero frameworks, zero Node build chain, zero external runtime JavaScript, and zero third-party font CDNs. Everything here is plain static HTML, precompiled CSS, vanilla JS, self-hosted WOFF2 fonts, and canonical assets.
 
 ## Repository layout
 
-- `index.html` — Single-page site with four views (**Home**, **Start in 5 Min**, **From Rust**, **Roadmap**)
-- `404.html` — Branded Smoked Bowfin (`404 BRAND`) page for unknown paths on GitHub Pages
-- `styles.css` — Precompiled utility CSS + self-hosted `@font-face` declarations + Bowfin Direction 2 (*Depth Current*) theme
-- `app.js` — Interactive `examples/battery.bow` explorer, live `bowfin verify` simulator, OS switcher, canonical/alias spelling toggle, URL hash routing, and 8-target roadmap inspector
-- `assets/` — Canonical transparent Bowfin fish cutouts, sunlit Depth Current hero backdrop, `guarantee-boundaries.svg` and `guarantee-boundaries-mobile.svg`, self-hosted variable WOFF2 fonts (`assets/fonts/` with `SIL OFL-1.1` license in `assets/fonts/OFL.txt`), Smoked Bowfin 404 art, favicons, and `og-card.jpg` social preview
-- `.nojekyll` — Tells GitHub Pages to serve files directly without Jekyll processing
+- `index.html`: Single-page site with four views (**Home**, **Start in 5 Min**, **From Rust**, **Roadmap**)
+- `404.html`: Branded Smoked Bowfin (`404 BRAND`) page for unknown paths on GitHub Pages
+- `styles.css`: Precompiled utility CSS + self-hosted `@font-face` declarations + Bowfin Direction 2 (*Depth Current*) theme
+- `app.js`: Interactive `examples/battery.bow` explorer, live `bowfin verify` simulator, OS switcher, canonical/alias spelling toggle, URL hash routing, and 8-target roadmap inspector
+- `assets/`: Canonical transparent Bowfin fish cutouts, sunlit Depth Current hero backdrop, `guarantee-boundaries.svg` and `guarantee-boundaries-mobile.svg`, self-hosted variable WOFF2 fonts (`assets/fonts/` with `SIL OFL-1.1` license in `assets/fonts/OFL.txt`), Smoked Bowfin 404 art, favicons, and `og-card.jpg` social preview
+- `.nojekyll`: Tells GitHub Pages to serve files directly without Jekyll processing
 
 ## Deploy to GitHub Pages (3 steps)
 
@@ -20,7 +20,7 @@ Zero frameworks, zero Node build chain, zero external runtime JavaScript, and ze
 ```sh
 git init -b prod
 git add .
-git commit -m "Initial Bowfin website (Direction 2 — Depth Current)"
+git commit -m "Initial Bowfin website (Direction 2: Depth Current)"
 git remote add origin https://github.com/gregkrsak/bowfin-web.git
 git push -u origin prod
 ```
