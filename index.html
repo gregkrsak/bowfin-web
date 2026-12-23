@@ -429,7 +429,7 @@ known:
         </div>
       </div>
 
-      <!-- SECTION D: HONEST STATUS SNAPSHOT (0.0.1 / Stage N2A) -->
+      <!-- SECTION D: HONEST STATUS SNAPSHOT (0.0.1 / Stage N2B-2) -->
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div class="space-y-1.5">
@@ -449,7 +449,7 @@ known:
             <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--text-secondary);">
               <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Verified frontend:</strong> ownership, path-sensitive borrowing, <code class="font-mono text-xs">range</code> domain types, <code class="font-mono text-xs">requires</code>/<code class="font-mono text-xs">ensures</code> contracts, and ordinary effect upper bounds.</span></li>
               <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Cross-platform interpreter:</strong> run ordinary programs and Sentinel 0 profiles directly via <code class="font-mono text-xs">bowfin run</code>.</span></li>
-              <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Experimental dual native backends (Linux x86-64):</strong> Direct LLVM (pinned <code class="font-mono text-xs">llc-18</code>) and Restricted C17 (GNU <code class="font-mono text-xs">gcc</code>) verified under 3-way parity with the interpreter for resource-free functions.</span></li>
+              <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Experimental dual native backends (Linux x86-64):</strong> Direct LLVM (pinned <code class="font-mono text-xs">llc-18</code>) and Restricted C17 (GNU <code class="font-mono text-xs">gcc</code>) verified under 3-way parity with the reference interpreter across ordinary functions, explicit effects, <code class="font-mono text-xs">Result</code> and <code class="font-mono text-xs">Move</code> ownership, and the <code class="font-mono text-xs">sensor-demo</code> linear <code class="font-mono text-xs">Sensor</code> profile (including hardened PIC shared-object sessions and the Sentinel 0 fault and fuel-cut conformance matrix).</span></li>
             </ul>
           </div>
 
@@ -458,8 +458,8 @@ known:
               ⚠ Honest Experimental Boundaries
             </div>
             <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--text-secondary);">
-              <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>Not production-ready:</strong> native executable linking targets <code class="font-mono text-xs">x86_64-unknown-linux-gnu</code> at <code class="font-mono text-xs">-O0</code> for resource-free functions only.</span></li>
-              <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>Fail-closed by design:</strong> native compilation of <code class="font-mono text-xs">Result</code>, linear <code class="font-mono text-xs">Resource</code>, non-empty <code class="font-mono text-xs">effects</code>, owned Move replacement, or <code class="font-mono text-xs">Sentinel 0</code> refuses cleanly and points you to <code class="font-mono text-xs">bowfin run</code>.</span></li>
+              <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>Not production-ready:</strong> native compilation targets <code class="font-mono text-xs">x86_64-unknown-linux-gnu</code> at <code class="font-mono text-xs">-O0</code> only (Stage N3 <code class="font-mono text-xs">-O2</code> optimization, additional targets, and final artifact signing/association controls are not yet shipped).</span></li>
+              <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>Fail-closed by design:</strong> native compilation requires <code class="font-mono text-xs">--experimental-native</code> and cleanly refuses unsupported resource or profile constructs, values exceeding the 4,096-byte <code class="font-mono text-xs">BowfinAbiV2</code> ceiling, or non-Linux hosts, pointing you to <code class="font-mono text-xs">bowfin run</code> (or <code class="font-mono text-xs">--emit-llvm</code> / <code class="font-mono text-xs">--emit-c</code> for offline inspection).</span></li>
               <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>One source of truth:</strong> every shipped capability and open limitation lives in <a href="https://github.com/gregkrsak/bowfin" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-cyan);">github.com/gregkrsak/bowfin</a>.</span></li>
             </ul>
           </div>
