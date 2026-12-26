@@ -3,7 +3,7 @@
 
   // ---------- Constants & Verified Source Data ----------
   const VALID_VIEWS = ['home', 'start', 'rust', 'roadmap'];
-  const OS_ORDER = ['mac', 'linux', 'windows'];
+  const OS_ORDER = ['mac', 'windows', 'linux'];
 
   const CANONICAL_BATTERY_TEXT = [
     '// This example models a battery whose charge is a percentage from 0 through 100.',
@@ -64,10 +64,8 @@
     }
   };
 
-  const INSTALL_PRIMARY_CMD = [
-    'rustup toolchain install 1.80.0',
-    'cargo +1.80.0 install --git https://github.com/gregkrsak/bowfin --locked --bin bowfin'
-  ].join('\n');
+  const INSTALL_UNIX_CMD = 'curl -fsSL https://bowfin-lang.com/install.sh | sh && export PATH="$HOME/.bowfin/bin:$PATH" && bowfin';
+  const INSTALL_WIN_CMD = 'irm https://bowfin-lang.com/install.ps1 | iex';
 
   const INSTALL_CLONE_CMD = [
     'git clone https://github.com/gregkrsak/bowfin.git',
@@ -94,72 +92,40 @@
       name: 'macOS',
       keys: ['⌘ Command', 'Space'],
       instructions: 'Press <strong>⌘ Command + Space</strong> to open Spotlight, type <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">Terminal</code>, and press <strong>Return</strong>.',
-      heading: 'Install Bowfin 0.0.1 on macOS',
+      heading: 'Install Bowfin v0.0.1 on macOS',
+      plain: 'Paste this one line into <strong>Terminal</strong> to install Bowfin <code class="font-mono text-xs">v0.0.1</code> (Apple Silicon M1-M4, no Rust or <code class="font-mono text-xs">sudo</code> required) and activate it right away in the same window:',
+      cmd: INSTALL_UNIX_CMD,
       prereqHtml:
-        '<div class="font-semibold" style="color: var(--text-primary);">One-time setup (skip anything you already have):</div>' +
-        '<div class="space-y-2">' +
-          '<div><strong>1. Install Apple\'s free developer tools</strong> (if macOS says they\'re already installed, you\'re set):</div>' +
-          renderPrereqCmd('xcode-select --install') +
-        '</div>' +
-        '<div class="space-y-2">' +
-          '<div><strong>2. Install Rust</strong> (the tool that builds Bowfin for now). Paste this and press <strong>Return</strong> when asked:</div>' +
-          renderPrereqCmd("curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh") +
-        '</div>' +
-        '<div class="space-y-2">' +
-          '<div><strong>3. Let your terminal find Rust right away:</strong></div>' +
-          renderPrereqCmd('echo \'export PATH="$HOME/.cargo/bin:$PATH"\' >> ~/.zshrc && source ~/.zshrc') +
-        '</div>',
-      plain: 'Now paste this command to build and install Bowfin <code class="font-mono text-xs">0.0.1</code> (takes 1–3 minutes the first time):',
-      cmd: INSTALL_PRIMARY_CMD,
+        '<div><strong style="color: var(--text-primary);">What happens:</strong> Downloads the official <code class="font-mono text-xs">v0.0.1</code> Apple Silicon archive, checks <code class="font-mono text-xs">SHA256SUMS.txt</code> automatically, installs to <code class="font-mono text-xs">~/.bowfin/bin/bowfin</code> without <code class="font-mono text-xs">sudo</code>, and runs <code class="font-mono text-xs">bowfin</code> immediately in the same terminal window.</div>' +
+        '<div class="text-xs" style="color: var(--text-muted);">Using an Intel Mac? Open <strong>Build from source (for contributors)</strong> below.</div>',
       createHint: 'macOS / Linux terminal paste writes <code class="text-[#CFE7F5]">./first.bow</code> via <code class="text-[#CFE7F5]">cat &lt;&lt; \'EOF\' &gt; first.bow</code>'
-    },
-    linux: {
-      name: 'Linux',
-      keys: ['Ctrl', 'Alt', 'T'],
-      instructions: 'Press <strong>Ctrl + Alt + T</strong> (or open <strong>Terminal</strong> from your applications menu).',
-      heading: 'Install Bowfin 0.0.1 on Linux',
-      prereqHtml:
-        '<div class="font-semibold" style="color: var(--text-primary);">One-time setup (skip anything you already have):</div>' +
-        '<div class="space-y-2">' +
-          '<div><strong>1. Install basic build tools</strong> (Ubuntu / Debian):</div>' +
-          renderPrereqCmd('sudo apt update && sudo apt install -y curl build-essential') +
-          '<div class="text-xs" style="color: var(--text-muted);">On Fedora, use:</div>' +
-          renderPrereqCmd('sudo dnf install -y curl gcc') +
-        '</div>' +
-        '<div class="space-y-2">' +
-          '<div><strong>2. Remove older system Rust if installed via apt</strong> (Ubuntu/Debian system packages are too old for Bowfin):</div>' +
-          renderPrereqCmd('sudo apt remove cargo rustc') +
-        '</div>' +
-        '<div class="space-y-2">' +
-          '<div><strong>3. Install Rust</strong> (the tool that builds Bowfin for now). Paste this and press <strong>Enter</strong> when asked:</div>' +
-          renderPrereqCmd("curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh") +
-        '</div>' +
-        '<div class="space-y-2">' +
-          '<div><strong>4. Let your desktop terminal find Rust and Bowfin right away:</strong></div>' +
-          renderPrereqCmd('echo \'export PATH="$HOME/.cargo/bin:$PATH"\' >> ~/.bashrc && source ~/.bashrc') +
-        '</div>',
-      plain: 'Now paste this command to build and install Bowfin <code class="font-mono text-xs">0.0.1</code> (takes 1–3 minutes the first time):',
-      cmd: INSTALL_PRIMARY_CMD,
-      createHint: 'Linux / macOS terminal paste writes <code class="text-[#CFE7F5]">./first.bow</code> via <code class="text-[#CFE7F5]">cat &lt;&lt; \'EOF\' &gt; first.bow</code>'
     },
     windows: {
       name: 'Windows',
       keys: ['⊞ Win'],
       instructions: 'Press the <strong>Windows</strong> key, type <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">PowerShell</code> (or <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">Terminal</code>), and press <strong>Enter</strong>.',
-      heading: 'Install Bowfin 0.0.1 on Windows',
+      heading: 'Install Bowfin v0.0.1 on Windows',
+      plain: 'Paste this one line into <strong>PowerShell</strong> to install Bowfin <code class="font-mono text-xs">v0.0.1</code> (64-bit x86_64 Windows, no Rust or admin rights required):',
+      cmd: INSTALL_WIN_CMD,
       prereqHtml:
-        '<div class="font-semibold" style="color: var(--text-primary);">One-time setup (skip anything you already have):</div>' +
         '<div class="space-y-2">' +
-          '<div><strong>1. Install Microsoft\'s free C++ Build Tools:</strong> Download <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-cyan);">Visual Studio C++ Build Tools</a> and check <strong>"Desktop development with C++"</strong>.</div>' +
+          '<div><strong style="color: var(--text-primary);">Then run Bowfin right away in the same PowerShell window:</strong></div>' +
+          renderPrereqCmd('bowfin') +
         '</div>' +
-        '<div class="space-y-2">' +
-          '<div><strong>2. Install Rust</strong> (the tool that builds Bowfin for now):</div>' +
-          renderPrereqCmd('winget install --id Rustlang.Rustup -e --source winget') +
-          '<div class="text-xs" style="color: var(--text-muted);">Then <strong>close PowerShell and open a brand-new window</strong> so Windows picks up the new tools.</div>' +
-        '</div>',
-      plain: 'Now paste this command into PowerShell to build and install <code class="font-mono text-xs">bowfin.exe</code> <code class="font-mono text-xs">0.0.1</code> (takes 1–3 minutes the first time):',
-      cmd: INSTALL_PRIMARY_CMD,
-      createHint: 'Windows PowerShell paste writes BOM-free ASCII <code class="text-[#CFE7F5]">.\\first.bow</code> via <code class="text-[#CFE7F5]">@\' ... \'@ | Set-Content -Encoding ascii first.bow</code>'
+        '<div><strong style="color: var(--text-primary);">If Windows SmartScreen asks:</strong> Click <strong>More info</strong>, then click <strong>Run anyway</strong>. Early <code class="font-mono text-xs">v0.0.1</code> binaries are unsigned during alpha, and the installer verifies <code class="font-mono text-xs">SHA256SUMS.txt</code> automatically before copying <code class="font-mono text-xs">bowfin.exe</code>.</div>',
+      createHint: 'Windows PowerShell paste writes BOM-free ASCII <code class="text-[#CFE7F5]">.\first.bow</code> via <code class="text-[#CFE7F5]">@\' ... \'@ | Set-Content -Encoding ascii first.bow</code>'
+    },
+    linux: {
+      name: 'Linux',
+      keys: ['Ctrl', 'Alt', 'T'],
+      instructions: 'Press <strong>Ctrl + Alt + T</strong> (or open <strong>Terminal</strong> from your applications menu).',
+      heading: 'Install Bowfin v0.0.1 on Linux',
+      plain: 'Paste this one line into <strong>Terminal</strong> to install Bowfin <code class="font-mono text-xs">v0.0.1</code> (64-bit x86_64 Linux, no Rust or <code class="font-mono text-xs">sudo</code> required) and activate it right away in the same window:',
+      cmd: INSTALL_UNIX_CMD,
+      prereqHtml:
+        '<div><strong style="color: var(--text-primary);">What happens:</strong> Downloads the official <code class="font-mono text-xs">v0.0.1</code> static Linux archive, checks <code class="font-mono text-xs">SHA256SUMS.txt</code> automatically, installs to <code class="font-mono text-xs">~/.bowfin/bin/bowfin</code> without <code class="font-mono text-xs">sudo</code>, and runs <code class="font-mono text-xs">bowfin</code> immediately in the same terminal window.</div>' +
+        '<div class="text-xs" style="color: var(--text-muted);">Using ARM Linux? Open <strong>Build from source (for contributors)</strong> below.</div>',
+      createHint: 'Linux / macOS terminal paste writes <code class="text-[#CFE7F5]">./first.bow</code> via <code class="text-[#CFE7F5]">cat &lt;&lt; \'EOF\' &gt; first.bow</code>'
     }
   };
 

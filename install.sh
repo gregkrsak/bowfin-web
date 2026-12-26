@@ -16,7 +16,9 @@
 #      a truncated download never runs half a script.
 #   3. Downloads are pinned to Bowfin v0.0.1 over HTTPS (TLS 1.2+) and verified
 #      against SHA256SUMS.txt before extraction or installation.
-#   4. Zero sudo/root privileges required; installs into $HOME/.bowfin/bin.
+#   4. Zero sudo/root privileges required; installs into $HOME/.bowfin/bin and
+#      symlinks into a user-writable directory already on $PATH when available
+#      so bowfin works immediately in the current terminal.
 #   5. Temporary directories are always removed on EXIT, INT, and TERM.
 # ==============================================================================
 
@@ -28,9 +30,10 @@ BOWFIN_REPO="gregkrsak/bowfin"
 BOWFIN_RELEASE_BASE_URL="https://github.com/${BOWFIN_REPO}/releases/download/v${BOWFIN_VERSION}"
 BOWFIN_DOCS_URL="https://bowfin-lang.com/#start"
 
-# Global paths tracked for trap cleanup (empty until initialized).
+# Global paths tracked for trap cleanup and symlink reporting (empty until set).
 BOWFIN_TMP_DIR=""
 BOWFIN_STAGING_BIN=""
+BOWFIN_LINKED_PATH=""
 
 # Print an informational message to stdout.
 say() {
@@ -60,7 +63,7 @@ Bowfin v0.0.1 Installer for macOS and Linux
 
 Usage:
   sh install.sh              Install Bowfin v0.0.1 to $HOME/.bowfin/bin
-  sh install.sh --uninstall  Remove the Bowfin binary from $HOME/.bowfin/bin
+  sh install.sh --uninstall  Remove the Bowfin binary and any installer symlink
   sh install.sh --help       Show this help message
 
 Piped uninstall:
@@ -89,12 +92,28 @@ download_file() {
     dl_url="$1"
     dl_dest="$2"
 
+    # Enforce HTTPS strictly regardless of which download client is used.
+    case "$dl_url" in
+        https://*)
+            ;;
+        *)
+            die "Refusing non-HTTPS download URL: ${dl_url}"
+            ;;
+    esac
+
     if command -v curl >/dev/null 2>&1; then
         curl --proto '=https' --tlsv1.2 -fsSL -o "$dl_dest" "$dl_url" \
             || die "Failed to download ${dl_url} using curl."
     elif command -v wget >/dev/null 2>&1; then
-        wget --https-only --secure-protocol=TLSv1_2 -qO "$dl_dest" "$dl_url" \
-            || die "Failed to download ${dl_url} using wget."
+        # GNU wget supports --https-only and --secure-protocol=TLSv1_2;
+        # BusyBox/Alpine wget does not, so probe before passing GNU-only flags.
+        if wget --help 2>&1 | grep -Fq -- '--https-only'; then
+            wget --https-only --secure-protocol=TLSv1_2 -qO "$dl_dest" "$dl_url" \
+                || die "Failed to download ${dl_url} using wget."
+        else
+            wget -qO "$dl_dest" "$dl_url" \
+                || die "Failed to download ${dl_url} using wget."
+        fi
     else
         die "Neither curl nor wget was found. Install curl or wget and re-run."
     fi
@@ -156,7 +175,72 @@ add_path_to_profile() {
     printf '\nexport PATH="$HOME/.bowfin/bin:$PATH"\n' >> "$profile_path"
 }
 
-# Remove the installed Bowfin binary and clean up empty .bowfin directories.
+# Check whether a directory is already listed in the current $PATH.
+dir_in_path() {
+    case ":${PATH:-}:" in
+        *":$1:"*)
+            return 0
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+}
+
+# If $HOME/.bowfin/bin is not yet on $PATH, symlink bowfin into a user-writable
+# directory already on $PATH (preferring $HOME/.local/bin, then /usr/local/bin)
+# without sudo so bowfin works immediately in the current terminal.
+try_link_on_writable_path() {
+    target_bin="$1"
+    BOWFIN_LINKED_PATH=""
+
+    for cand_dir in "${HOME}/.local/bin" "/usr/local/bin"; do
+        if ! dir_in_path "$cand_dir"; then
+            continue
+        fi
+        if [ ! -d "$cand_dir" ] || [ ! -w "$cand_dir" ]; then
+            continue
+        fi
+
+        cand_link="${cand_dir}/bowfin"
+
+        # Never overwrite an unrelated regular file or symlink pointing elsewhere.
+        if [ -L "$cand_link" ]; then
+            existing_target="$(readlink "$cand_link" 2>/dev/null || true)"
+            if [ "$existing_target" != "$target_bin" ]; then
+                continue
+            fi
+        elif [ -e "$cand_link" ]; then
+            continue
+        fi
+
+        if ln -sf "$target_bin" "$cand_link" 2>/dev/null; then
+            BOWFIN_LINKED_PATH="$cand_link"
+            return 0
+        fi
+    done
+
+    return 0
+}
+
+# Remove any installer-managed symlink that points to $HOME/.bowfin/bin/bowfin.
+remove_managed_symlinks() {
+    target_bin="$1"
+
+    for cand_dir in "${HOME}/.local/bin" "/usr/local/bin"; do
+        cand_link="${cand_dir}/bowfin"
+        if [ -L "$cand_link" ]; then
+            existing_target="$(readlink "$cand_link" 2>/dev/null || true)"
+            if [ "$existing_target" = "$target_bin" ]; then
+                if rm -f "$cand_link" 2>/dev/null; then
+                    say "Removed symlink ${cand_link}."
+                fi
+            fi
+        fi
+    done
+}
+
+# Remove the installed Bowfin binary, managed symlinks, and empty .bowfin directories.
 uninstall_bowfin() {
     if [ -z "${HOME:-}" ]; then
         die "HOME environment variable is not set."
@@ -165,6 +249,9 @@ uninstall_bowfin() {
     install_root="${HOME}/.bowfin"
     install_dir="${install_root}/bin"
     install_path="${install_dir}/bowfin"
+
+    # Clean up any writable-PATH symlink pointing to $HOME/.bowfin/bin/bowfin.
+    remove_managed_symlinks "$install_path"
 
     if [ -e "$install_path" ] || [ -L "$install_path" ]; then
         rm -f "$install_path"
@@ -308,10 +395,30 @@ main() {
         # terminals (Ubuntu/Lubuntu) and login shells both pick up Bowfin.
         add_path_to_profile "${HOME}/.bashrc"
         add_path_to_profile "${HOME}/.profile"
+        # Also wire .zshrc on Linux when the user already has one or runs zsh.
+        case "${SHELL:-}" in
+            zsh|*/zsh)
+                add_path_to_profile "${HOME}/.zshrc"
+                ;;
+            *)
+                if [ -f "${HOME}/.zshrc" ]; then
+                    add_path_to_profile "${HOME}/.zshrc"
+                fi
+                ;;
+        esac
+    fi
+
+    # If $HOME/.bowfin/bin is not yet on the current $PATH, link into a
+    # user-writable directory already on $PATH so bowfin works right away.
+    if ! dir_in_path "$install_dir"; then
+        try_link_on_writable_path "$install_path"
     fi
 
     say ""
     say "Bowfin v${BOWFIN_VERSION} installed to ${install_path}."
+    if [ -n "$BOWFIN_LINKED_PATH" ]; then
+        say "Linked ${BOWFIN_LINKED_PATH} -> ${install_path} (already on your PATH)."
+    fi
 
     # Provide a dedicated one-line hint for fish shell users.
     case "${SHELL:-}" in
@@ -320,19 +427,15 @@ main() {
             ;;
     esac
 
-    # Print next-step guidance based on whether $install_dir is already on PATH.
-    case ":${PATH:-}:" in
-        *":${install_dir}:"*)
-            say "Run: bowfin --version"
-            ;;
-        *)
-            if [ "$os_name" = "Darwin" ]; then
-                say "Restart your terminal (or run: source ~/.zshrc), then run: bowfin --version"
-            else
-                say "Restart your terminal (or run: source ~/.bashrc), then run: bowfin --version"
-            fi
-            ;;
-    esac
+    # Print immediate next-step guidance (never tell the user to restart their terminal).
+    if dir_in_path "$install_dir" || [ -n "$BOWFIN_LINKED_PATH" ]; then
+        say "Bowfin is ready right now. Run: bowfin --version"
+    else
+        say "Activate Bowfin in this terminal right now by running:"
+        # Literal $HOME and $PATH are intended for the user's current shell.
+        # shellcheck disable=SC2016
+        say '  export PATH="$HOME/.bowfin/bin:$PATH" && bowfin --version'
+    fi
 }
 
 main "$@"
