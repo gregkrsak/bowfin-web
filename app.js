@@ -92,11 +92,11 @@
       name: 'macOS',
       keys: ['⌘ Command', 'Space'],
       instructions: 'Press <strong>⌘ Command + Space</strong> to open Spotlight, type <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">Terminal</code>, and press <strong>Return</strong>.',
-      heading: 'Install Bowfin v0.0.1 on macOS',
-      plain: 'Paste this one line into <strong>Terminal</strong> to install Bowfin <code class="font-mono text-xs">v0.0.1</code> (Apple Silicon M1-M4, no Rust or <code class="font-mono text-xs">sudo</code> required) and activate it right away in the same window:',
+      heading: 'Install Bowfin v0.0.2 on macOS',
+      plain: 'Paste this one line into <strong>Terminal</strong> to install Bowfin <code class="font-mono text-xs">v0.0.2</code> (Apple Silicon M1-M4, no Rust or <code class="font-mono text-xs">sudo</code> required) and activate it right away in the same window:',
       cmd: INSTALL_UNIX_CMD,
       prereqHtml:
-        '<div><strong style="color: var(--text-primary);">What happens:</strong> Downloads the official <code class="font-mono text-xs">v0.0.1</code> Apple Silicon archive, checks <code class="font-mono text-xs">SHA256SUMS.txt</code> automatically, installs to <code class="font-mono text-xs">~/.bowfin/bin/bowfin</code> without <code class="font-mono text-xs">sudo</code>, and runs <code class="font-mono text-xs">bowfin</code> immediately in the same terminal window.</div>' +
+        '<div><strong style="color: var(--text-primary);">What happens:</strong> Downloads the official <code class="font-mono text-xs">v0.0.2</code> Apple Silicon archive, checks <code class="font-mono text-xs">SHA256SUMS.txt</code> automatically, installs to <code class="font-mono text-xs">~/.bowfin/bin/bowfin</code> without <code class="font-mono text-xs">sudo</code>, and runs <code class="font-mono text-xs">bowfin</code> immediately in the same terminal window.</div>' +
         '<div class="text-xs" style="color: var(--text-muted);">Using an Intel Mac? Open <strong>Build from source (for contributors)</strong> below.</div>',
       createHint: 'macOS / Linux terminal paste writes <code class="text-[#CFE7F5]">./first.bow</code> via <code class="text-[#CFE7F5]">cat &lt;&lt; \'EOF\' &gt; first.bow</code>'
     },
@@ -104,32 +104,32 @@
       name: 'Windows',
       keys: ['⊞ Win'],
       instructions: 'Press the <strong>Windows</strong> key, type <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">PowerShell</code> (or <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">Terminal</code>), and press <strong>Enter</strong>.',
-      heading: 'Install Bowfin v0.0.1 on Windows',
-      plain: 'Paste this one line into <strong>PowerShell</strong> to install Bowfin <code class="font-mono text-xs">v0.0.1</code> (64-bit x86_64 Windows, no Rust or admin rights required):',
+      heading: 'Install Bowfin v0.0.2 on Windows',
+      plain: 'Paste this one line into <strong>PowerShell</strong> to install Bowfin <code class="font-mono text-xs">v0.0.2</code> (64-bit x86_64 Windows, no Rust or admin rights required):',
       cmd: INSTALL_WIN_CMD,
       prereqHtml:
         '<div class="space-y-2">' +
           '<div><strong style="color: var(--text-primary);">Then run Bowfin right away in the same PowerShell window:</strong></div>' +
           renderPrereqCmd('bowfin') +
         '</div>' +
-        '<div><strong style="color: var(--text-primary);">If Windows SmartScreen asks:</strong> Click <strong>More info</strong>, then click <strong>Run anyway</strong>. Early <code class="font-mono text-xs">v0.0.1</code> binaries are unsigned during alpha, and the installer verifies <code class="font-mono text-xs">SHA256SUMS.txt</code> automatically before copying <code class="font-mono text-xs">bowfin.exe</code>.</div>',
-      createHint: 'Windows PowerShell paste writes BOM-free ASCII <code class="text-[#CFE7F5]">.\first.bow</code> via <code class="text-[#CFE7F5]">@\' ... \'@ | Set-Content -Encoding ascii first.bow</code>'
+        '<div><strong style="color: var(--text-primary);">If Windows SmartScreen asks:</strong> Click <strong>More info</strong>, then click <strong>Run anyway</strong>. Early <code class="font-mono text-xs">v0.0.2</code> binaries are unsigned during alpha, and the installer verifies <code class="font-mono text-xs">SHA256SUMS.txt</code> automatically before copying <code class="font-mono text-xs">bowfin.exe</code>.</div>',
+      createHint: 'Windows PowerShell paste writes BOM-free ASCII <code class="text-[#CFE7F5]">.\\first.bow</code> via <code class="text-[#CFE7F5]">@\' ... \'@ | Set-Content -Encoding ascii first.bow</code>'
     },
     linux: {
       name: 'Linux',
       keys: ['Ctrl', 'Alt', 'T'],
       instructions: 'Press <strong>Ctrl + Alt + T</strong> (or open <strong>Terminal</strong> from your applications menu).',
-      heading: 'Install Bowfin v0.0.1 on Linux',
-      plain: 'Paste this one line into <strong>Terminal</strong> to install Bowfin <code class="font-mono text-xs">v0.0.1</code> (64-bit x86_64 Linux, no Rust or <code class="font-mono text-xs">sudo</code> required) and activate it right away in the same window:',
+      heading: 'Install Bowfin v0.0.2 on Linux',
+      plain: 'Paste this one line into <strong>Terminal</strong> to install Bowfin <code class="font-mono text-xs">v0.0.2</code> (64-bit x86_64 Linux, no Rust or <code class="font-mono text-xs">sudo</code> required) and activate it right away in the same window:',
       cmd: INSTALL_UNIX_CMD,
       prereqHtml:
-        '<div><strong style="color: var(--text-primary);">What happens:</strong> Downloads the official <code class="font-mono text-xs">v0.0.1</code> static Linux archive, checks <code class="font-mono text-xs">SHA256SUMS.txt</code> automatically, installs to <code class="font-mono text-xs">~/.bowfin/bin/bowfin</code> without <code class="font-mono text-xs">sudo</code>, and runs <code class="font-mono text-xs">bowfin</code> immediately in the same terminal window.</div>' +
+        '<div><strong style="color: var(--text-primary);">What happens:</strong> Downloads the official <code class="font-mono text-xs">v0.0.2</code> static Linux archive, checks <code class="font-mono text-xs">SHA256SUMS.txt</code> automatically, installs to <code class="font-mono text-xs">~/.bowfin/bin/bowfin</code> without <code class="font-mono text-xs">sudo</code>, and runs <code class="font-mono text-xs">bowfin</code> immediately in the same terminal window.</div>' +
         '<div class="text-xs" style="color: var(--text-muted);">Using ARM Linux? Open <strong>Build from source (for contributors)</strong> below.</div>',
       createHint: 'Linux / macOS terminal paste writes <code class="text-[#CFE7F5]">./first.bow</code> via <code class="text-[#CFE7F5]">cat &lt;&lt; \'EOF\' &gt; first.bow</code>'
     }
   };
 
-  // Real verbatim `bowfin verify first.bow` outputs from Bowfin 0.0.1 (`prod`)
+  // Real verbatim bowfin verify first.bow outputs from Bowfin 0.0.2 (prod).
   const FIRST_VERIFY_PASS_STDOUT = [
     'verified supported integer contracts: first.bow',
     '  function bodies proven: 1 (subtraction safety, field ranges, postconditions)',
@@ -788,7 +788,7 @@
   });
 
   document.getElementById('copy-install-btn').addEventListener('click', function () {
-    copyText(OS_GUIDES[currentOs].cmd, 'Copied 0.0.1 install command');
+    copyText(OS_GUIDES[currentOs].cmd, 'Copied 0.0.2 install command');
   });
 
   document.getElementById('toggle-source-fallback').addEventListener('click', function () {
@@ -911,10 +911,10 @@
 
     if (isCanon) {
       codeBlock.innerHTML = BD014_CANONICAL_HTML;
-      caption.innerHTML = 'Showing <strong>Canonical Bowfin</strong>: verified cleanly in <code class="font-mono">bowfin 0.0.1</code>; zero files in <code class="font-mono">examples/*.bow</code> use abbreviated keywords.';
+      caption.innerHTML = 'Showing <strong>Canonical Bowfin</strong>: verified cleanly in <code class="font-mono">bowfin 0.0.2</code>; zero files in <code class="font-mono">examples/*.bow</code> use abbreviated keywords.';
     } else {
       codeBlock.innerHTML = BD014_ALIAS_HTML;
-      caption.innerHTML = 'Showing <strong>Rust-Style Aliases</strong>: verified cleanly in <code class="font-mono">bowfin 0.0.1</code> with identical behavior, types, ownership, and proof obligations.';
+      caption.innerHTML = 'Showing <strong>Rust-Style Aliases</strong>: verified cleanly in <code class="font-mono">bowfin 0.0.2</code> with identical behavior, types, ownership, and proof obligations.';
     }
   }
 
