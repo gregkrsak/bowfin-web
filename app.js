@@ -129,7 +129,7 @@
     }
   };
 
-  // Real verbatim `bowfin verify first.bow` outputs from Bowfin 0.0.2 (`prod`)
+  // Real verbatim bowfin verify first.bow outputs from Bowfin 0.0.2 (prod).
   const FIRST_VERIFY_PASS_STDOUT = [
     'verified supported integer contracts: first.bow',
     '  function bodies proven: 1 (subtraction safety, field ranges, postconditions)',
