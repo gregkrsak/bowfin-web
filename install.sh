@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# Bowfin v0.0.1 (Goldfish) Installer for macOS and Linux
+# Bowfin v0.0.2 (Tetra) Installer for macOS and Linux
 # ==============================================================================
 #
 # Usage:
@@ -14,7 +14,7 @@
 #   1. Strict POSIX sh (set -eu, zero bashisms) for dash, bash, and zsh.
 #   2. All execution is wrapped inside main() and invoked on the final line so
 #      a truncated download never runs half a script.
-#   3. Downloads are pinned to Bowfin v0.0.1 over HTTPS (TLS 1.2+) and verified
+#   3. Downloads are pinned to Bowfin v0.0.2 over HTTPS (TLS 1.2+) and verified
 #      against SHA256SUMS.txt before extraction or installation.
 #   4. Zero sudo/root privileges required; installs into $HOME/.bowfin/bin and
 #      symlinks into a user-writable directory already on $PATH when available
@@ -25,7 +25,7 @@
 set -eu
 
 # Pinned release version and official GitHub release base URL.
-BOWFIN_VERSION="0.0.1"
+BOWFIN_VERSION="0.0.2"
 BOWFIN_REPO="gregkrsak/bowfin"
 BOWFIN_RELEASE_BASE_URL="https://github.com/${BOWFIN_REPO}/releases/download/v${BOWFIN_VERSION}"
 BOWFIN_DOCS_URL="https://bowfin-lang.com/#start"
@@ -59,10 +59,10 @@ cleanup() {
 # Print plain-text usage instructions (no Markdown backticks).
 print_usage() {
     cat <<'EOF'
-Bowfin v0.0.1 Installer for macOS and Linux
+Bowfin v0.0.2 Installer for macOS and Linux
 
 Usage:
-  sh install.sh              Install Bowfin v0.0.1 to $HOME/.bowfin/bin
+  sh install.sh              Install Bowfin v0.0.2 to $HOME/.bowfin/bin
   sh install.sh --uninstall  Remove the Bowfin binary and any installer symlink
   sh install.sh --help       Show this help message
 

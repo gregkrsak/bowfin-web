@@ -1,5 +1,5 @@
 # ==============================================================================
-# Bowfin v0.0.1 (Goldfish) Installer for Windows (PowerShell 5.1+ and 7)
+# Bowfin v0.0.2 (Tetra) Installer for Windows (PowerShell 5.1+ and 7)
 # ==============================================================================
 #
 # Usage:
@@ -14,7 +14,7 @@
 #      final line so a truncated download never runs half a script.
 #   2. Enables TLS 1.2 for Windows 10 PowerShell 5.1 compatibility.
 #   3. Verifies 64-bit x86_64 Windows and fails closed on unsupported hosts.
-#   4. Downloads pinned Bowfin v0.0.1 release assets and verifies SHA256SUMS.txt
+#   4. Downloads pinned Bowfin v0.0.2 release assets and verifies SHA256SUMS.txt
 #      strictly before extraction or installation.
 #   5. Zero administrator privileges required; installs to $HOME\.bowfin\bin and
 #      always cleans up the temporary directory in a finally block.
@@ -35,7 +35,7 @@ function Invoke-BowfinInstall {
     $ProgressPreference = 'SilentlyContinue'
 
     # Pinned release version and official GitHub release base URL.
-    $BowfinVersion = '0.0.1'
+    $BowfinVersion = '0.0.2'
     $BowfinRepo = 'gregkrsak/bowfin'
     $ReleaseBaseUrl = "https://github.com/$BowfinRepo/releases/download/v$BowfinVersion"
     $DocsUrl = 'https://bowfin-lang.com/#start'
