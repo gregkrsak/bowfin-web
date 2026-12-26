@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<!--
+  C:\BOWFIN>SECOND.EXE
+-->
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <title>Bowfin: Systems programming you can reason about</title>
+  <meta name="description" content="Bowfin is a systems programming language that treats memory safety as the beginning of the argument, combining ownership, domain ranges, first-class contracts, explicit effects, and incremental formal verification." />
+  <link rel="canonical" href="https://bowfin-lang.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bowfin-lang.com/" />
+  <meta property="og:title" content="Bowfin: Systems programming you can reason about" />
+  <meta property="og:description" content="Ownership, domain ranges, first-class contracts, explicit effects, and incremental verification in one systems language." />
+  <meta property="og:image" content="https://bowfin-lang.com/assets/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bowfin: Systems programming you can reason about" />
+  <meta name="twitter:description" content="Ownership, domain ranges, first-class contracts, explicit effects, and incremental verification in one systems language." />
+  <meta name="twitter:image" content="https://bowfin-lang.com/assets/og-card.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Keyboard Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Single-Line Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-canvas) 82%, transparent); border-color: var(--border-hairline);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark + Floating Fish -->
+      <button type="button" id="brand-home-btn" class="flex items-center gap-2.5 group rounded-lg px-1.5 py-1">
+        <img src="./assets/bowfin-fish-sm.png" alt="Bowfin emblem" class="h-7 w-auto object-contain" />
+        <span class="font-bold tracking-[0.2em] text-sm sm:text-base" style="color: var(--text-primary);">BOWFIN</span>
+        <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium border" style="color: var(--accent-cyan); border-color: color-mix(in srgb, var(--accent-cyan) 38%, transparent); background-color: color-mix(in srgb, var(--accent-cyan) 10%, transparent);">0.0.2</span>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        <button type="button" data-nav="home" aria-current="page" class="nav-btn active px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" style="color: var(--accent-cyan);">Home</button>
+        <button type="button" data-nav="start" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" style="color: var(--text-secondary);">Start in 5 Min</button>
+        <button type="button" data-nav="rust" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" style="color: var(--text-secondary);">From Rust</button>
+        <button type="button" data-nav="roadmap" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" style="color: var(--text-secondary);">Roadmap</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="theme-toggle-btn" aria-label="Switch to light theme" aria-pressed="true" class="px-2.5 py-2 rounded-lg text-xs font-mono font-medium border transition-colors flex items-center gap-1.5" style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-secondary);">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label" class="hidden sm:inline">Light</span>
+        </button>
+        <a href="https://github.com/gregkrsak/bowfin" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors" style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary);">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden px-2.5 py-2 rounded-lg border text-sm font-medium" style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t px-4 py-3 space-y-1" style="background-color: var(--bg-surface-solid); border-color: var(--border-hairline);">
+      <button type="button" data-nav="home" aria-current="page" class="nav-btn active w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--accent-cyan);">Home</button>
+      <button type="button" data-nav="start" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-secondary);">Start in 5 Min</button>
+      <button type="button" data-nav="rust" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-secondary);">From Rust</button>
+      <button type="button" data-nav="roadmap" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-secondary);">Roadmap</button>
+      <a href="https://github.com/gregkrsak/bowfin" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--accent-cyan);">GitHub Repository ↗</a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="flex-1">
+
+    <!-- ==================== VIEW 1: HOME (DIRECTION 2: DEPTH CURRENT) ==================== -->
+    <section id="view-home" class="view-section active relative overflow-hidden">
+
+      <!-- HERO: Sunlit Surface → Luminous Floating Bowfin → Wordmark -->
+      <div class="hero-depth-stage">
+        <img src="./assets/depth-current-hero.jpg" alt="" aria-hidden="true" class="hero-backdrop-img" />
+        <div class="hero-backdrop-fade"></div>
+
+        <div class="hero-stage-inner relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16">
+          <!-- Upper Hero Lockup: Floating Canonical Fish + Bold BOWFIN Wordmark -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-6 flex justify-center lg:justify-start">
+              <img src="./assets/bowfin-fish.png" alt="Canonical luminous Bowfin fish emblem" class="fish-float w-full max-w-[340px] sm:max-w-[430px] lg:max-w-[470px] h-auto select-none" />
+            </div>
+
+            <div class="lg:col-span-6 text-center lg:text-left space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono border border-cyanbow/35 bg-[#08101C]/70 text-[#CFE7F5]">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyanbow"></span>
+                <span>0.0.2 Experimental · Apache-2.0 WITH LLVM-exception</span>
+              </div>
+
+              <h1 class="text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-[0.22em] leading-none text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+                BOWFIN
+              </h1>
+
+              <p class="text-lg sm:text-xl lg:text-2xl font-medium text-[#E5EDF8] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+                Systems programming you can reason about.
+              </p>
+
+              <!-- Two Clear Doors -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-3">
+                <button type="button" id="hero-start-btn" class="px-6 py-3 rounded-full font-semibold text-sm transition-all active:scale-[0.98] shadow-[0_0_28px_rgba(66,222,238,0.28)]" style="background-color: #42DEEE; color: #061018;">
+                  Start in 5 Minutes →
+                </button>
+                <button type="button" id="hero-explore-btn" class="px-6 py-3 rounded-full font-semibold text-sm border border-white/25 bg-[#08101C]/65 text-white hover:border-cyanbow/70 transition-colors backdrop-blur-sm">
+                  Explore the Language
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lower Hero Editorial Statement: Reasoning at the boundary -->
+          <div class="mt-14 sm:mt-20 max-w-2xl space-y-3">
+            <div class="w-10 h-[2.5px] rounded-full bg-cyanbow"></div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+              Reasoning at the boundary.
+            </h2>
+            <p class="text-sm sm:text-base leading-relaxed text-[#C8D6E8]">
+              Bowfin is a systems programming language that treats memory safety as the beginning of the argument, making boundaries visible, enabling rigorous reasoning about behavior, and using explicit trust where it is needed.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Bioluminescent Depth-Current Ribbon & Mid-Water Sections -->
+      <div class="relative">
+        <!-- Decorative Flowing Current SVG behind mid-page sections -->
+        <svg aria-hidden="true" class="hidden md:block absolute inset-x-0 top-0 w-full h-full pointer-events-none opacity-45 dark:opacity-55" viewBox="0 0 1440 1600" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="depthCurrentGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#42DEEE" stop-opacity="0.7" />
+              <stop offset="38%" stop-color="#86A9FF" stop-opacity="0.55" />
+              <stop offset="72%" stop-color="#C0A2FF" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#F0B44C" stop-opacity="0.55" />
+            </linearGradient>
+            <filter id="currentGlow" x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur stdDeviation="10" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path d="M1260 20 C 980 180, 120 120, 70 360 C 20 600, 1340 620, 1360 960 C 1380 1240, 320 1320, 140 1560" stroke="url(#depthCurrentGrad1)" stroke-width="2.5" filter="url(#currentGlow)" />
+          <path d="M1290 40 C 1000 205, 145 145, 95 385 C 45 625, 1310 645, 1330 985 C 1350 1265, 350 1345, 175 1580" stroke="url(#depthCurrentGrad1)" stroke-width="1" opacity="0.45" />
+        </svg>
+
+        <!-- SECTION A: MAKING THE BOUNDARIES VISIBLE (4 Open Hairline Columns) -->
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-16 sm:pb-20">
+          <div class="space-y-2 mb-10">
+            <div class="w-9 h-[2.5px] rounded-full bg-cyanbow"></div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-[0.06em] uppercase" style="color: var(--text-primary);">
+              Making the boundaries visible
+            </h2>
+            <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+              Know what is guaranteed, proven, trusted, and unsafe.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x" style="border-color: var(--border-hairline);">
+            <!-- Column 1: Compiler Knows -->
+            <div class="lg:pr-7 space-y-3" style="border-color: var(--border-hairline);">
+              <div class="w-7 h-[2px] rounded-full bg-cyanbow"></div>
+              <div class="text-xs font-mono font-bold tracking-[0.12em] uppercase" style="color: var(--accent-cyan);">Compiler Knows</div>
+              <ul class="space-y-1.5 text-sm" style="color: var(--text-primary);">
+                <li>• ownership</li>
+                <li>• valid references</li>
+                <li>• effect restrictions</li>
+              </ul>
+              <p class="text-xs pt-1" style="color: var(--text-muted);">Structural guarantees</p>
+            </div>
+
+            <!-- Column 2: Verifier Proves -->
+            <div class="lg:px-7 space-y-3" style="border-color: var(--border-hairline);">
+              <div class="w-7 h-[2px] rounded-full bg-bluebow"></div>
+              <div class="text-xs font-mono font-bold tracking-[0.12em] uppercase" style="color: var(--accent-blue);">Verifier Proves</div>
+              <ul class="space-y-1.5 text-sm" style="color: var(--text-primary);">
+                <li>• contracts</li>
+                <li>• invariants</li>
+                <li>• selected properties</li>
+              </ul>
+              <p class="text-xs pt-1" style="color: var(--text-muted);">Under stated assumptions</p>
+            </div>
+
+            <!-- Column 3: Explicit Trust -->
+            <div class="lg:px-7 space-y-3" style="border-color: var(--border-hairline);">
+              <div class="w-7 h-[2px] rounded-full bg-violetbow"></div>
+              <div class="text-xs font-mono font-bold tracking-[0.12em] uppercase" style="color: var(--accent-violet);">Explicit Trust</div>
+              <ul class="space-y-1.5 text-sm" style="color: var(--text-primary);">
+                <li>• external assumptions</li>
+                <li>• FFI boundaries</li>
+                <li>• hardware facts</li>
+              </ul>
+              <p class="text-xs pt-1" style="color: var(--text-muted);">Auditable dependencies</p>
+            </div>
+
+            <!-- Column 4: Unsafe -->
+            <div class="lg:pl-7 space-y-3" style="border-color: var(--border-hairline);">
+              <div class="w-7 h-[2px] rounded-full bg-amberbow"></div>
+              <div class="text-xs font-mono font-bold tracking-[0.12em] uppercase" style="color: var(--accent-amber);">Unsafe</div>
+              <ul class="space-y-1.5 text-sm" style="color: var(--text-primary);">
+                <li>• escape hatches</li>
+                <li>• isolated regions</li>
+                <li>• review boundaries</li>
+              </ul>
+              <p class="text-xs pt-1" style="color: var(--text-muted);">Where guarantees stop</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION B: THREE ASSURANCE LEVELS + INTERACTIVE BATTERY.BOW & VERIFIER -->
+        <div id="explore-section" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left Column (4 cols): Three Assurance Levels Ladder + Sentinel 0 Callout -->
+            <div class="lg:col-span-4 space-y-6">
+              <div class="space-y-2">
+                <div class="w-9 h-[2.5px] rounded-full bg-cyanbow"></div>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-[0.05em] uppercase" style="color: var(--text-primary);">
+                  Three Assurance Levels
+                </h2>
+                <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                  One language. Increasing assurance where the consequences justify it.
+                </p>
+              </div>
+
+              <!-- Interactive Glowing Node Ladder -->
+              <div class="space-y-2">
+                <button type="button" data-rung="safe" aria-pressed="false" class="assurance-node w-full text-left rounded-xl p-3.5 border border-transparent flex items-start gap-3.5">
+                  <div class="flex flex-col items-center pt-1">
+                    <span class="w-4 h-4 rounded-full border-2 border-cyanbow shadow-[0_0_12px_rgba(66,222,238,0.65)] flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-cyanbow"></span></span>
+                    <span class="w-[2px] h-8 mt-1.5 bg-gradient-to-b from-cyanbow to-bluebow opacity-70"></span>
+                  </div>
+                  <div>
+                    <div class="font-mono font-bold text-sm tracking-wider" style="color: var(--accent-cyan);">SAFE</div>
+                    <div class="text-sm font-medium mt-0.5" style="color: var(--text-primary);">ownership + memory safety</div>
+                    <div class="text-xs mt-0.5" style="color: var(--text-muted);">language-enforced foundation</div>
+                  </div>
+                </button>
+
+                <button type="button" data-rung="checked" aria-pressed="false" class="assurance-node w-full text-left rounded-xl p-3.5 border border-transparent flex items-start gap-3.5">
+                  <div class="flex flex-col items-center pt-1">
+                    <span class="w-4 h-4 rounded-full border-2 border-bluebow shadow-[0_0_12px_rgba(134,169,255,0.65)] flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-bluebow"></span></span>
+                    <span class="w-[2px] h-8 mt-1.5 bg-gradient-to-b from-bluebow to-violetbow opacity-70"></span>
+                  </div>
+                  <div>
+                    <div class="font-mono font-bold text-sm tracking-wider" style="color: var(--accent-blue);">CHECKED</div>
+                    <div class="text-sm font-medium mt-0.5" style="color: var(--text-primary);">contracts enforced</div>
+                    <div class="text-xs mt-0.5" style="color: var(--text-muted);">runtime assurance where useful</div>
+                  </div>
+                </button>
+
+                <button type="button" data-rung="verified" aria-pressed="true" class="assurance-node active-rung w-full text-left rounded-xl p-3.5 border border-transparent flex items-start gap-3.5">
+                  <div class="flex flex-col items-center pt-1">
+                    <span class="w-4 h-4 rounded-full border-2 border-violetbow shadow-[0_0_12px_rgba(192,162,255,0.7)] flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-violetbow"></span></span>
+                  </div>
+                  <div>
+                    <div class="font-mono font-bold text-sm tracking-wider" style="color: var(--accent-violet);">VERIFIED</div>
+                    <div class="text-sm font-medium mt-0.5" style="color: var(--text-primary);">declared properties proven</div>
+                    <div class="text-xs mt-0.5" style="color: var(--text-muted);">static proof under assumptions</div>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Dynamic Rung Explainer -->
+              <div class="surface-card rounded-xl p-4 text-xs leading-relaxed" style="color: var(--text-secondary);">
+                <div id="rung-detail-title" class="font-mono font-semibold mb-1" style="color: var(--accent-violet);">VERIFIED: Static Proof</div>
+                <p id="rung-detail-desc">Shown on the right in <code class="font-mono">examples/battery.bow</code>: the verifier proves <code class="font-mono">requires</code> and <code class="font-mono">ensures</code> before the binary ever runs.</p>
+              </div>
+
+              <!-- Sentinel 0 Glass Banner (from Direction 2) -->
+              <a href="https://github.com/gregkrsak/bowfin/blob/prod/docs/SENTINEL.md" target="_blank" rel="noopener noreferrer" class="surface-card rounded-2xl p-4 flex items-center justify-between gap-3 group hover:border-cyanbow/60 transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center border font-mono text-sm font-bold" style="color: var(--accent-cyan); border-color: color-mix(in srgb, var(--accent-cyan) 38%, transparent); background-color: color-mix(in srgb, var(--accent-cyan) 12%, transparent);">
+                    S0
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm" style="color: var(--text-primary);">Sentinel 0</div>
+                    <p class="text-xs leading-snug mt-0.5" style="color: var(--text-muted);">A real Bowfin reference program showing boundaries and assurance in practice.</p>
+                  </div>
+                </div>
+                <span class="font-mono text-sm group-hover:translate-x-0.5 transition-transform" style="color: var(--accent-cyan);">→</span>
+              </a>
+            </div>
+
+            <!-- Right Column (8 cols): Clickable 1/2/3/4 Canonical battery.bow + Live Verifier -->
+            <div class="lg:col-span-8 space-y-5">
+              <!-- Clickable 1/2/3/4 Pill Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-cyan);">Canonical Example · examples/battery.bow</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-part="percent" aria-pressed="true" class="part-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors" style="border-color: var(--accent-cyan); background-color: color-mix(in srgb, var(--accent-cyan) 14%, transparent); color: var(--accent-cyan);">1. Range Type</button>
+                  <button type="button" data-part="record" aria-pressed="false" class="part-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors" style="border-color: var(--border-hairline); color: var(--text-secondary);">2. Record</button>
+                  <button type="button" data-part="contract" aria-pressed="false" class="part-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors" style="border-color: var(--border-hairline); color: var(--text-secondary);">3. Contract</button>
+                  <button type="button" data-part="body" aria-pressed="false" class="part-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors" style="border-color: var(--border-hairline); color: var(--text-secondary);">4. Body</button>
+                </div>
+              </div>
+
+              <!-- Canonical Code Window -->
+              <div class="code-panel rounded-2xl overflow-hidden shadow-2xl">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-hairline/70 bg-[#0D1320]">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#F87171]/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]/80"></span>
+                    <span class="ml-2 text-xs font-mono text-muted">examples/battery.bow</span>
+                  </div>
+                  <button type="button" id="copy-battery-btn" class="px-2.5 py-1 rounded-md text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy</button>
+                </div>
+                <pre class="p-4 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto"><code id="battery-code-display"><span class="code-line tok-comment">// This example models a battery whose charge is a percentage from 0 through 100.</span>
+<span class="code-line tok-comment">// A consumption request must not exceed the stored charge, and the verifier</span>
+<span class="code-line tok-comment">// proves the exact amount remaining under that precondition.</span>
+<span class="code-line code-spacer" aria-hidden="true"></span>
+<span class="code-line interactive active-group" data-part="percent"><span class="tok-comment">// Charge values use a percentage domain from 0 through 100.</span></span>
+<span class="code-line interactive active-group" data-part="percent"><span class="tok-kw">type</span> <span class="tok-type">Percent</span> = <span class="tok-kw">range</span> <span class="tok-num">0..100</span>;</span>
+<span class="code-line code-spacer" aria-hidden="true"></span>
+<span class="code-line interactive" data-part="record"><span class="tok-comment">// A battery records its remaining charge in that bounded domain.</span></span>
+<span class="code-line interactive" data-part="record"><span class="tok-kw">record</span> <span class="tok-type">Battery</span> {</span>
+<span class="code-line interactive" data-part="record">    charge: <span class="tok-type">Percent</span></span>
+<span class="code-line interactive" data-part="record">}</span>
+<span class="code-line code-spacer" aria-hidden="true"></span>
+<span class="code-line interactive" data-part="contract"><span class="tok-comment">// Reduce the recorded charge by an amount already available.</span></span>
+<span class="code-line interactive" data-part="contract"><span class="tok-contract">verified</span> <span class="tok-kw">function</span> <span class="tok-fn">consume</span>(battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>, amount: <span class="tok-type">Percent</span>)</span>
+<span class="code-line interactive" data-part="contract">    <span class="tok-contract">requires</span> amount &lt;= battery.charge</span>
+<span class="code-line interactive" data-part="contract">    <span class="tok-contract">ensures</span> battery.charge == <span class="tok-fn">old</span>(battery.charge) - amount</span>
+<span class="code-line interactive" data-part="body">{</span>
+<span class="code-line interactive" data-part="body">    battery.charge -= amount;</span>
+<span class="code-line interactive" data-part="body">}</span></code></pre>
+                <!-- Plain-English Explanation Strip -->
+                <div class="px-5 py-4 border-t border-hairline/70 bg-[#0B101C]">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-cyanbow mb-1" id="part-title">1. Domain Range Type: type Percent = range 0..100;</div>
+                  <p class="text-xs sm:text-sm text-muted leading-relaxed" id="part-desc">
+                    Instead of using a raw integer and hoping nobody passes -5 or 140, you teach the compiler what a valid percentage actually is. Anything outside 0..100 is impossible for a Percent value.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Live Interactive Verifier Simulator -->
+              <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                  <div class="md:col-span-6 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--accent-amber);">Try the Verifier</div>
+                        <h3 class="text-sm sm:text-base font-bold mt-0.5" style="color: var(--text-primary);">Simulate <code class="font-mono text-xs sm:text-sm">bowfin verify</code></h3>
+                      </div>
+                      <div class="flex gap-1.5">
+                        <button type="button" id="preset-ok-btn" class="px-2.5 py-1 rounded-md text-xs font-mono border transition-colors hover:border-cyanbow" style="border-color: var(--border-strong); color: var(--text-primary);">80 − 50</button>
+                        <button type="button" id="preset-fail-btn" class="px-2.5 py-1 rounded-md text-xs font-mono border transition-colors hover:border-amberbow" style="border-color: var(--border-strong); color: var(--text-primary);">80 − 90</button>
+                      </div>
+                    </div>
+
+                    <div class="space-y-3">
+                      <div>
+                        <div class="flex justify-between text-xs font-mono mb-1">
+                          <label for="slider-charge" style="color: var(--text-secondary);">battery.charge</label>
+                          <span id="val-charge" class="font-semibold" style="color: var(--accent-cyan);">80%</span>
+                        </div>
+                        <input id="slider-charge" type="range" min="0" max="100" value="80" class="w-full cursor-pointer" />
+                      </div>
+                      <div>
+                        <div class="flex justify-between text-xs font-mono mb-1">
+                          <label for="slider-amount" style="color: var(--text-secondary);">consume amount</label>
+                          <span id="val-amount" class="font-semibold" style="color: var(--accent-amber);">90%</span>
+                        </div>
+                        <input id="slider-amount" type="range" min="0" max="100" value="90" class="w-full cursor-pointer" />
+                      </div>
+                    </div>
+
+                    <div class="code-panel rounded-xl p-3 text-xs font-mono leading-relaxed">
+                      <div><span class="tok-kw">let</span> <span class="tok-kw">mutable</span> battery = <span class="tok-type">Battery</span> { charge: <span id="call-charge" class="tok-num">80</span> };</div>
+                      <div><span class="tok-fn">consume</span>(&amp;<span class="tok-kw">mutable</span> battery, <span id="call-amount" class="tok-num">90</span>);</div>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-6">
+                    <div id="verify-output-box" class="rounded-xl p-4 font-mono text-xs leading-relaxed border h-full" style="background-color: #1A1116; border-color: #6B2D3E; color: #F7D5DC;">
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div id="verify-status-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold" style="background-color: rgba(244, 63, 94, 0.2); color: #FDA4AF;">
+                          ✕ REJECTED BEFORE RUNTIME
+                        </div>
+                        <span id="verify-output-heading" class="text-[11px] uppercase tracking-wider" style="color: #F4B4C2;">Compiler diagnostic</span>
+                      </div>
+                      <pre id="verify-diagnostic" class="whitespace-pre-wrap font-mono text-xs leading-relaxed">error: precondition cannot be established
+
+required:
+    amount &lt;= battery.charge
+
+known:
+    amount == 90
+    battery.charge == 80
+
+90 &lt;= 80 is false</pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C: WHERE THE GUARANTEES LIVE (Responsive Mobile + Desktop SVGs from origin/prod) -->
+      <div class="border-y py-14 sm:py-16" style="border-color: var(--border-hairline); background-color: color-mix(in srgb, var(--bg-surface-solid) 45%, var(--bg-canvas));">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="w-9 h-[2.5px] rounded-full bg-violetbow"></div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--text-primary);">Where the guarantees live</h2>
+            </div>
+            <button type="button" id="home-to-rust-btn" class="text-xs font-mono font-semibold self-start sm:self-auto" style="color: var(--accent-cyan);">
+              Read the Rust Engineer's Guide →
+            </button>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border shadow-xl bg-[#10131A]" style="border-color: var(--border-hairline);">
+            <picture>
+              <source media="(max-width: 767px)" srcset="./assets/guarantee-boundaries-mobile.svg" width="640" height="1656" />
+              <img src="./assets/guarantee-boundaries.svg" alt="Where the guarantees live: Guarantee-boundary comparison of C, C++, Zig, Rust, Blood, Dafny, Ada/SPARK, and Bowfin across No-GC Memory Safety, Domain Ranges, Contracts, Explicit Effects, and Static Proof." width="1200" height="832" class="w-full h-auto block" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION D: HONEST STATUS SNAPSHOT (0.0.2 / Stage N2B-2) -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div class="space-y-1.5">
+            <div class="w-9 h-[2.5px] rounded-full bg-amberbow"></div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--text-primary);">What works today, and where the line stops</h2>
+          </div>
+          <button type="button" id="home-to-roadmap-btn" class="text-xs font-mono font-semibold self-start sm:self-auto" style="color: var(--accent-cyan);">
+            View the 8-Target Native Roadmap →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="surface-card rounded-2xl p-6 space-y-4">
+            <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold px-2.5 py-1 rounded-md" style="background-color: color-mix(in srgb, var(--accent-cyan) 12%, transparent); color: var(--accent-cyan);">
+              ✓ Working Today (0.0.2)
+            </div>
+            <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--text-secondary);">
+              <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Verified frontend:</strong> ownership, path-sensitive borrowing, opt-in <code class="font-mono text-xs">linear record</code> must-consume custody, static <code class="font-mono text-xs">on error</code> compensation, <code class="font-mono text-xs">range</code> domain types, <code class="font-mono text-xs">requires</code>/<code class="font-mono text-xs">ensures</code> contracts, and ordinary effect upper bounds.</span></li>
+              <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Cross-platform interpreter:</strong> run ordinary programs and Sentinel 0 profiles directly via <code class="font-mono text-xs">bowfin run</code>.</span></li>
+              <li class="flex gap-2.5"><span style="color: var(--accent-cyan);">•</span><span><strong>Experimental dual native backends (Linux x86-64):</strong> Direct LLVM (pinned <code class="font-mono text-xs">llc-18</code>) and Restricted C17 (GNU <code class="font-mono text-xs">gcc</code>) verified under 3-way parity with the reference interpreter across ordinary functions, explicit effects, <code class="font-mono text-xs">Result</code> and <code class="font-mono text-xs">Move</code> ownership, and the <code class="font-mono text-xs">sensor-demo</code> linear <code class="font-mono text-xs">Sensor</code> profile (including hardened PIC shared-object sessions and the Sentinel 0 fault and fuel-cut conformance matrix).</span></li>
+            </ul>
+          </div>
+
+          <div class="surface-card rounded-2xl p-6 space-y-4">
+            <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold px-2.5 py-1 rounded-md" style="background-color: color-mix(in srgb, var(--accent-amber) 14%, transparent); color: var(--accent-amber);">
+              ⚠ Honest Experimental Boundaries
+            </div>
+            <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--text-secondary);">
+              <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>Not production-ready:</strong> native compilation targets <code class="font-mono text-xs">x86_64-unknown-linux-gnu</code> at <code class="font-mono text-xs">-O0</code> only (Stage N3 <code class="font-mono text-xs">-O2</code> optimization, additional targets, and final artifact signing/association controls are not yet shipped).</span></li>
+              <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>Fail-closed by design:</strong> native compilation requires <code class="font-mono text-xs">--experimental-native</code> and cleanly refuses unsupported resource or profile constructs, values exceeding the 4,096-byte <code class="font-mono text-xs">BowfinAbiV2</code> ceiling, or non-Linux hosts, pointing you to <code class="font-mono text-xs">bowfin run</code> (or <code class="font-mono text-xs">--emit-llvm</code> / <code class="font-mono text-xs">--emit-c</code> for offline inspection).</span></li>
+              <li class="flex gap-2.5"><span style="color: var(--accent-amber);">•</span><span><strong>One source of truth:</strong> every shipped capability and open limitation lives in <a href="https://github.com/gregkrsak/bowfin" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-cyan);">github.com/gregkrsak/bowfin</a>.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION D2: HOW WE BUILD BOWFIN (THREE GUIDING PRINCIPLES) -->
+      <section aria-labelledby="principles-heading" class="border-t py-14 sm:py-16" style="border-color: var(--border-hairline); background-color: color-mix(in srgb, var(--bg-surface-solid) 35%, var(--bg-canvas));">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="space-y-2 mb-10 max-w-2xl">
+            <div class="w-9 h-[2.5px] rounded-full bg-cyanbow"></div>
+            <h2 id="principles-heading" class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--text-primary);">How we build Bowfin</h2>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+              Three guiding principles that govern our scope, our user experience, and our claims.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <article class="lg:col-span-4 surface-card rounded-2xl p-6 flex flex-col justify-between gap-5" style="border-top: 2px solid var(--accent-cyan);">
+              <div class="space-y-3">
+                <div class="text-xs font-mono font-semibold tracking-[0.12em] uppercase" style="color: var(--accent-cyan);">01 / SCOPE</div>
+                <blockquote class="text-lg sm:text-xl font-bold leading-snug tracking-tight" style="color: var(--text-primary);">
+                  "Only widen the surface area when the bedrock doesn't move."
+                </blockquote>
+              </div>
+              <p class="text-sm leading-relaxed pt-3 border-t" style="border-color: var(--border-hairline); color: var(--text-secondary);">
+                New syntax, targets, and features wait until the existing core is quiet, tested, and free of known bugs.
+              </p>
+            </article>
+
+            <article class="lg:col-span-4 surface-card rounded-2xl p-6 flex flex-col justify-between gap-5" style="border-top: 2px solid var(--accent-blue);">
+              <div class="space-y-3">
+                <div class="text-xs font-mono font-semibold tracking-[0.12em] uppercase" style="color: var(--accent-blue);">02 / PRODUCT</div>
+                <blockquote class="text-lg sm:text-xl font-bold leading-snug tracking-tight" style="color: var(--text-primary);">
+                  "When we design the compiler, we are engineers. When we present users with a product, we are not engineers."
+                </blockquote>
+              </div>
+              <p class="text-sm leading-relaxed pt-3 border-t" style="border-color: var(--border-hairline); color: var(--text-secondary);">
+                Internal proofs and compiler mechanics stay rigorous under the hood, while installs, docs, and diagnostics speak plain English.
+              </p>
+            </article>
+
+            <article class="lg:col-span-4 surface-card rounded-2xl p-6 flex flex-col justify-between gap-5" style="border-top: 2px solid var(--accent-amber);">
+              <div class="space-y-3">
+                <div class="text-xs font-mono font-semibold tracking-[0.12em] uppercase" style="color: var(--accent-amber);">03 / PROOF</div>
+                <blockquote class="text-lg sm:text-xl font-bold leading-snug tracking-tight" style="color: var(--text-primary);">
+                  "If we haven't watched it work, we don't claim it works."
+                </blockquote>
+              </div>
+              <p class="text-sm leading-relaxed pt-3 border-t" style="border-color: var(--border-hairline); color: var(--text-secondary);">
+                Every shipped capability is backed by live execution evidence, with no untested shortcuts or aspirational claims.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION E: DEPTH-CURRENT CLOSING HORIZON (from Direction 2) -->
+      <div class="relative overflow-hidden border-t py-14 sm:py-16" style="border-color: var(--border-hairline);">
+        <svg aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-65" viewBox="0 0 1440 260" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="horizonWave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#42DEEE" stop-opacity="0.45" />
+              <stop offset="45%" stop-color="#86A9FF" stop-opacity="0.35" />
+              <stop offset="78%" stop-color="#C0A2FF" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#F0B44C" stop-opacity="0.55" />
+            </linearGradient>
+          </defs>
+          <path d="M0 190 C 260 110, 520 250, 820 170 C 1080 100, 1280 210, 1440 140 L1440 260 L0 260 Z" fill="url(#horizonWave)" opacity="0.22" />
+          <path d="M0 190 C 260 110, 520 250, 820 170 C 1080 100, 1280 210, 1440 140" stroke="url(#horizonWave)" stroke-width="2" />
+        </svg>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-5 space-y-2">
+            <div class="w-9 h-[2.5px] rounded-full bg-cyanbow"></div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--text-primary);">
+              Systems foundations with clear boundaries.
+            </h2>
+          </div>
+          <div class="md:col-span-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+              A single, cohesive language for building systems software with visible guarantees, rigorous reasoning, and explicit trust where it belongs.
+            </p>
+            <button type="button" id="horizon-start-btn" class="shrink-0 px-5 py-2.5 rounded-full font-semibold text-sm transition-transform active:scale-[0.98]" style="background-color: #42DEEE; color: #061018;">
+              Start in 5 Min →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: START IN 5 MINUTES ==================== -->
+    <section id="view-start" class="view-section">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+        <!-- Header -->
+        <div class="space-y-3">
+          <div class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-cyan);">Human-First Quickstart</div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);">Start with Bowfin in 5 minutes</h1>
+          <p class="text-base leading-relaxed max-w-2xl" style="color: var(--text-secondary);">
+            Pick your computer below. Install the pre-built Bowfin <code class="font-mono text-xs">v0.0.2</code> binary in one line with no Rust, Cargo, or admin privileges required, then prove your first verified program.
+          </p>
+        </div>
+
+        <!-- OS Switcher -->
+        <div class="surface-card rounded-2xl p-2 inline-flex flex-wrap gap-1.5" role="tablist" aria-label="Choose your operating system">
+          <button type="button" id="os-tab-mac" data-os="mac" role="tab" aria-selected="true" aria-controls="os-guide-tabpanel" tabindex="0" class="os-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors" style="background-color: #42DEEE; color: #081016;">macOS</button>
+          <button type="button" id="os-tab-windows" data-os="windows" role="tab" aria-selected="false" aria-controls="os-guide-tabpanel" tabindex="-1" class="os-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors" style="color: var(--text-secondary);">Windows</button>
+          <button type="button" id="os-tab-linux" data-os="linux" role="tab" aria-selected="false" aria-controls="os-guide-tabpanel" tabindex="-1" class="os-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors" style="color: var(--text-secondary);">Linux</button>
+        </div>
+
+        <!-- OS Tabpanel wrapping Steps 1, 2, and 3 -->
+        <div id="os-guide-tabpanel" role="tabpanel" aria-labelledby="os-tab-mac" class="space-y-8">
+          <!-- Step 1: Before You Start (Open Your Terminal) -->
+          <div class="surface-card rounded-2xl p-6 sm:p-7 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold" style="background-color: color-mix(in srgb, var(--accent-cyan) 14%, transparent); color: var(--accent-cyan);">1</span>
+              <h2 class="text-lg sm:text-xl font-bold" style="color: var(--text-primary);">Before you start: Open your terminal</h2>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              A <strong>terminal</strong> is a plain text window where you can type short commands directly to your computer. If you've never used one before, here's the fastest way to open it on <span id="os-name-inline" class="font-semibold" style="color: var(--text-primary);">macOS</span>:
+            </p>
+            <div id="terminal-guide-box" class="elevated-card rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div id="terminal-keys" class="flex flex-wrap items-center gap-2">
+                <span class="kbd-cap">⌘ Command</span>
+                <span class="text-xs font-mono" style="color: var(--text-muted);">+</span>
+                <span class="kbd-cap">Space</span>
+              </div>
+              <p id="terminal-instructions" class="text-sm leading-relaxed flex-1" style="color: var(--text-secondary);">
+                Press <strong>⌘ Command + Space</strong> to open Spotlight, type <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface-solid);">Terminal</code>, and press <strong>Return</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2: Install Bowfin 0.0.2 -->
+          <div class="surface-card rounded-2xl p-6 sm:p-7 space-y-5">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold" style="background-color: color-mix(in srgb, var(--accent-cyan) 14%, transparent); color: var(--accent-cyan);">2</span>
+              <h2 class="text-lg sm:text-xl font-bold" style="color: var(--text-primary);" id="install-heading">Install Bowfin v0.0.2 on macOS</h2>
+            </div>
+
+            <p id="install-plain-english" class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Paste this one line into <strong>Terminal</strong> to install Bowfin <code class="font-mono text-xs">v0.0.2</code> (Apple Silicon M1-M4, no Rust or <code class="font-mono text-xs">sudo</code> required) and activate it right away in the same window:
+            </p>
+
+            <!-- Primary Live v0.0.2 One-Line Installer Copy Box -->
+            <div class="code-panel rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <pre id="install-cmd-text" class="font-mono text-xs sm:text-sm text-cyanbow overflow-x-auto whitespace-pre min-w-0 flex-1">curl -fsSL https://bowfin-lang.com/install.sh | sh &amp;&amp; export PATH="$HOME/.bowfin/bin:$PATH" &amp;&amp; bowfin</pre>
+              <button type="button" id="copy-install-btn" class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors" style="background-color: #42DEEE; color: #081016;">
+                Copy command
+              </button>
+            </div>
+
+            <!-- OS-Specific Zero-Gap Notes (populated dynamically per OS by app.js) -->
+            <div id="install-prereq-box" class="elevated-card rounded-xl p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+              <div><strong style="color: var(--text-primary);">What happens:</strong> Downloads the official <code class="font-mono text-xs">v0.0.2</code> Apple Silicon archive, checks <code class="font-mono text-xs">SHA256SUMS.txt</code> automatically, installs to <code class="font-mono text-xs">~/.bowfin/bin/bowfin</code> without <code class="font-mono text-xs">sudo</code>, and runs <code class="font-mono text-xs">bowfin</code> immediately in the same terminal window.</div>
+              <div class="text-xs" style="color: var(--text-muted);">Using an Intel Mac? Open <strong>Build from source (for contributors)</strong> below.</div>
+            </div>
+
+            <!-- Quick version check -->
+            <div class="space-y-2">
+              <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+                Confirm the installed version at any time. You should see <code class="font-mono text-xs">Bowfin v0.0.2 (Tetra)</code>:
+              </p>
+              <div class="code-panel rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">
+                <code class="font-mono text-xs text-cyanbow">bowfin --version</code>
+                <button type="button" data-copy-cmd="bowfin --version" class="shrink-0 px-2.5 py-1 rounded-md text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy</button>
+              </div>
+            </div>
+
+            <!-- Inspect installer scripts & manual GitHub Releases links -->
+            <div class="elevated-card rounded-xl p-4 text-xs sm:text-sm leading-relaxed space-y-2" style="color: var(--text-secondary);">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span class="font-semibold" style="color: var(--text-primary);">Inspect installer script:</span>
+                <a href="https://bowfin-lang.com/install.sh" target="_blank" rel="noopener noreferrer" class="underline font-mono text-xs" style="color: var(--accent-cyan);">install.sh (macOS &amp; Linux)</a>
+                <a href="https://bowfin-lang.com/install.ps1" target="_blank" rel="noopener noreferrer" class="underline font-mono text-xs" style="color: var(--accent-cyan);">install.ps1 (Windows)</a>
+              </div>
+              <div class="text-xs leading-relaxed" style="color: var(--text-muted);">
+                Both scripts verify <a href="https://github.com/gregkrsak/bowfin/releases/download/v0.0.2/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="underline font-mono" style="color: var(--accent-cyan);">SHA256SUMS.txt</a> automatically before installing and require zero admin or <code class="font-mono">sudo</code> privileges. Prefer a manual archive download? Get the release files on <a href="https://github.com/gregkrsak/bowfin/releases/tag/v0.0.2" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-cyan);">GitHub Releases (v0.0.2)</a>.
+              </div>
+            </div>
+
+            <!-- Build from source (tucked cleanly underneath for Intel Macs, ARM Linux, or contributors) -->
+            <div id="source-fallback-wrapper">
+              <button type="button" id="toggle-source-fallback" aria-expanded="false" aria-controls="source-fallback-panel" class="text-xs font-mono font-semibold text-left flex items-center gap-1.5 py-1" style="color: var(--accent-blue);">
+                <span id="fallback-arrow" aria-hidden="true">▸</span>
+                <span>Build from source (for contributors, Intel Macs, or ARM Linux)</span>
+              </button>
+              <div id="source-fallback-panel" class="hidden mt-2.5 space-y-2.5">
+                <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+                  Requires Rust (<code class="font-mono">rustup</code>) and a C linker. Clones the full repository including all 75 example programs and builds <code class="font-mono">bowfin</code> locally:
+                </p>
+                <div class="code-panel rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <pre id="source-cmd-text" class="font-mono text-xs text-muted overflow-x-auto whitespace-pre min-w-0 flex-1">git clone https://github.com/gregkrsak/bowfin.git
+cd bowfin
+cargo install --locked --path compiler --bin bowfin</pre>
+                  <button type="button" id="copy-source-btn" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Your First Bowfin Program -->
+          <div class="surface-card rounded-2xl p-6 sm:p-7 space-y-5">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold" style="background-color: color-mix(in srgb, var(--accent-cyan) 14%, transparent); color: var(--accent-cyan);">3</span>
+              <h2 class="text-lg sm:text-xl font-bold" style="color: var(--text-primary);">Your first Bowfin program</h2>
+            </div>
+
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Create <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--bg-elevated);">first.bow</code> in your current folder with the one-click terminal paste below (or copy the file into any plain text editor), then ask Bowfin to verify its contracts before running a single instruction.
+            </p>
+
+            <div class="code-panel rounded-xl overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-hairline/70 bg-[#0D1320]">
+                <span class="text-xs font-mono text-muted">first.bow</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="copy-create-first-btn" class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold transition-colors" style="background-color: #42DEEE; color: #081016;">Copy terminal command to create first.bow</button>
+                  <button type="button" id="copy-first-btn" class="px-2.5 py-1 rounded-md text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy file text</button>
+                </div>
+              </div>
+              <pre class="p-4 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto"><code id="first-program-code"><span class="tok-comment">// Your first Bowfin program: model a battery from 0% to 100%</span>
+<span class="tok-comment">// and let Bowfin check the math before the program ever runs.</span>
+
+<span class="tok-comment">// A Percent can only be a whole number from 0 through 100.</span>
+<span class="tok-kw">type</span> <span class="tok-type">Percent</span> = <span class="tok-kw">range</span> <span class="tok-num">0..100</span>;
+
+<span class="tok-comment">// A Battery stores its current charge as a Percent.</span>
+<span class="tok-kw">record</span> <span class="tok-type">Battery</span> {
+    charge: <span class="tok-type">Percent</span>
+}
+
+<span class="tok-comment">// Use some battery charge. Bowfin proves two rules up front:</span>
+<span class="tok-comment">// you cannot spend more charge than the battery has left,</span>
+<span class="tok-comment">// and the new charge always equals the old charge minus amount.</span>
+<span class="tok-contract">verified</span> <span class="tok-kw">function</span> <span class="tok-fn">consume</span>(battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>, amount: <span class="tok-type">Percent</span>)
+    <span class="tok-contract">requires</span> amount &lt;= battery.charge
+    <span class="tok-contract">ensures</span> battery.charge == <span class="tok-fn">old</span>(battery.charge) - amount
+{
+    battery.charge -= amount;
+}
+
+<span class="tok-comment">// Start a battery at 80% and use 50%.</span>
+<span class="tok-comment">// Try changing 50 to 90 and running bowfin verify first.bow again.</span>
+<span class="tok-kw">let</span> <span class="tok-kw">mutable</span> battery = <span class="tok-type">Battery</span> { charge: <span class="tok-num">80</span> };
+<span class="tok-fn">consume</span>(&amp;<span class="tok-kw">mutable</span> battery, <span id="first-prog-amount" class="tok-num">50</span>);</code></pre>
+              <div class="px-4 py-2 border-t border-hairline/70 bg-[#0B101C] text-[11px] font-mono text-muted flex flex-wrap items-center justify-between gap-2">
+                <span id="create-first-hint">macOS / Linux terminal paste writes <code class="text-[#CFE7F5]">./first.bow</code> via <code class="text-[#CFE7F5]">cat &lt;&lt; 'EOF' &gt; first.bow</code></span>
+              </div>
+            </div>
+
+            <!-- Run command + interactive real output toggle -->
+            <div class="space-y-3">
+              <div class="code-panel rounded-xl p-3.5 flex items-center justify-between gap-3">
+                <code class="font-mono text-xs sm:text-sm text-cyanbow">bowfin verify first.bow</code>
+                <button type="button" id="copy-verify-cmd-btn" class="px-3 py-1.5 rounded-lg text-xs font-mono border border-hairline text-muted hover:text-ink hover:border-cyanbow transition-colors">Copy</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="text-xs font-mono" style="color: var(--text-muted);">See what Bowfin prints:</span>
+                <button type="button" id="first-try-ok" aria-pressed="true" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border" style="background-color: color-mix(in srgb, var(--accent-cyan) 16%, transparent); color: var(--accent-cyan); border-color: color-mix(in srgb, var(--accent-cyan) 45%, transparent);">With 50 (Passes)</button>
+                <button type="button" id="first-try-fail" aria-pressed="false" class="px-3 py-1.5 rounded-lg text-xs font-mono border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Change 50 → 90 (Caught!)</button>
+              </div>
+
+              <pre id="first-output-preview" class="rounded-xl p-4 font-mono text-xs leading-relaxed border whitespace-pre-wrap overflow-x-auto" style="background-color: #0D1B1E; border-color: #1F5B66; color: #CCF4F9;">verified supported integer contracts: first.bow
+  function bodies proven: 1 (subtraction safety, field ranges, postconditions)
+  calls checked: 1 (argument ranges, mutable access, preconditions)
+  scope: ordinary control flow with loop-stable Copy state and iteration-local Move/borrowing plus stable carried references and specialized signed i64 contract prototype; general ownership, effects, and code generation are not implemented</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: COMING FROM RUST ==================== -->
+    <section id="view-rust" class="view-section">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+        <div class="space-y-3 max-w-3xl">
+          <div class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-violet);">Peer Guide</div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);">Coming to Bowfin from Rust</h1>
+          <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
+            Bowfin's prototype compiler is written in Rust, and if you write Rust you'll feel at home on day one. Still, Bowfin is not Rust. It does not inherit Rust semantics without an explicit Bowfin design decision.
+          </p>
+        </div>
+
+        <!-- Interactive Spelling Toggle (Amended BD-014) -->
+        <div class="surface-card rounded-2xl p-6 sm:p-7 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-mono uppercase tracking-wider" style="color: var(--accent-cyan);">Syntax &amp; Readability</div>
+              <h2 class="text-lg sm:text-xl font-bold mt-0.5" style="color: var(--text-primary);">Explicit canonical spelling, Rust-style aliases welcome</h2>
+              <p class="text-sm mt-1" style="color: var(--text-secondary);">
+                Bowfin defaults to plain English keywords in public code and docs, while accepting compact Rust-style aliases with identical semantics.
+              </p>
+            </div>
+            <div class="elevated-card rounded-xl p-1 inline-flex self-start sm:self-center shrink-0">
+              <button type="button" id="spell-canonical-btn" aria-pressed="true" class="px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors" style="background-color: #42DEEE; color: #081016;">Canonical Bowfin</button>
+              <button type="button" id="spell-alias-btn" aria-pressed="false" class="px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors" style="color: var(--text-secondary);">Rust-Style Aliases</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div class="lg:col-span-7 code-panel rounded-xl p-4 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto">
+              <pre id="bd014-code-block"><span class="tok-comment">// Canonical explicit Bowfin keywords (function, mutable,</span>
+<span class="tok-comment">// &amp;mutable, Error) compile to the exact same program and</span>
+<span class="tok-comment">// proofs as their compact Rust-style aliases.</span>
+
+<span class="tok-comment">// Percent allows charge values from 0 through 100.</span>
+<span class="tok-kw">type</span> <span class="tok-type">Percent</span> = <span class="tok-kw">range</span> <span class="tok-num">0..100</span>;
+
+<span class="tok-comment">// FaultCode names low-charge status codes from 1 to 3.</span>
+<span class="tok-kw">type</span> <span class="tok-type">FaultCode</span> = <span class="tok-kw">range</span> <span class="tok-num">1..3</span>;
+
+<span class="tok-comment">// Battery stores its remaining charge as a Percent.</span>
+<span class="tok-kw">record</span> <span class="tok-type">Battery</span> {
+    charge: <span class="tok-type">Percent</span>
+}
+
+<span class="tok-comment">// Verified drain: requires enough charge up front, and</span>
+<span class="tok-comment">// ensures the remaining charge matches exact subtraction.</span>
+<span class="tok-contract">verified</span> <span class="tok-kw">function</span> <span class="tok-fn">drain</span>(
+    battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>,
+    amount: <span class="tok-type">Percent</span>
+)
+    <span class="tok-contract">requires</span> amount &lt;= battery.charge
+    <span class="tok-contract">ensures</span> battery.charge == <span class="tok-fn">old</span>(battery.charge) - amount
+{
+    battery.charge -= amount;
+}
+
+<span class="tok-comment">// Check a reserve floor and return Ok or Error.</span>
+<span class="tok-kw">function</span> <span class="tok-fn">reserve_check</span>(
+    battery: &amp;<span class="tok-kw">mutable</span> <span class="tok-type">Battery</span>,
+    floor: <span class="tok-type">Percent</span>,
+    code: <span class="tok-type">FaultCode</span>
+) -&gt; <span class="tok-type">Result</span>&lt;success: <span class="tok-type">Percent</span>, failure: <span class="tok-type">FaultCode</span>&gt; {
+    <span class="tok-comment">// Copy the current charge into a mutable local.</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">mutable</span> current = battery.charge;
+    <span class="tok-kw">if</span> current &lt;= floor {
+        <span class="tok-kw">return</span> <span class="tok-fn">Error</span>(code);
+    }
+    <span class="tok-kw">return</span> <span class="tok-fn">Ok</span>(current);
+}</pre>
+            </div>
+            <div class="lg:col-span-5 elevated-card rounded-xl p-4 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="text-xs font-mono uppercase tracking-wider" style="color: var(--text-muted);">Keyword Equivalence Table</div>
+                <div class="space-y-1.5">
+                  <div class="text-[11px] font-mono font-semibold" style="color: var(--accent-cyan);">Active in Bowfin 0.0.2</div>
+                  <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 font-mono text-xs">
+                    <div style="color: var(--accent-cyan);">function</div><div style="color: var(--text-secondary);">fn</div>
+                    <div style="color: var(--accent-cyan);">mutable / &amp;mutable T</div><div style="color: var(--text-secondary);">mut / &amp;mut T</div>
+                    <div style="color: var(--accent-cyan);">Error(...)</div><div style="color: var(--text-secondary);">Err(...)</div>
+                  </div>
+                </div>
+                <div class="space-y-1.5 pt-2.5 border-t" style="border-color: var(--border-hairline);">
+                  <div class="text-[11px] font-mono font-semibold" style="color: var(--accent-amber);">Planned (landing with modules and constants)</div>
+                  <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 font-mono text-xs">
+                    <div style="color: var(--text-primary);">public</div><div style="color: var(--text-secondary);">pub</div>
+                    <div style="color: var(--text-primary);">module</div><div style="color: var(--text-secondary);">mod</div>
+                    <div style="color: var(--text-primary);">implementation</div><div style="color: var(--text-secondary);">impl</div>
+                    <div style="color: var(--text-primary);">constant</div><div style="color: var(--text-secondary);">const</div>
+                  </div>
+                </div>
+              </div>
+              <p id="bd014-caption" class="text-xs leading-relaxed pt-2 border-t" style="border-color: var(--border-hairline); color: var(--text-muted);">
+                Showing <strong>Canonical Bowfin</strong>: verified cleanly in <code class="font-mono">bowfin 0.0.2</code>; zero files in <code class="font-mono">examples/*.bow</code> use abbreviated keywords.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filterable Mental-Model Map -->
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Mental-model map</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-rust-filter="all" aria-pressed="true" class="rust-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border" style="background-color: #42DEEE; border-color: #42DEEE; color: #081016;">All (8)</button>
+              <button type="button" data-rust-filter="transfers" aria-pressed="false" class="rust-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Transfers Directly (4)</button>
+              <button type="button" data-rust-filter="different" aria-pressed="false" class="rust-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Different by Design (4)</button>
+            </div>
+          </div>
+
+          <div id="rust-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ROADMAP & HONESTY ==================== -->
+    <section id="view-roadmap" class="view-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+        <div class="space-y-3 max-w-3xl">
+          <div class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-blue);">Authoritative Target Progression</div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);">8-Target Native Roadmap</h1>
+          <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
+            A directional roadmap, not a platform-support commitment or certification claim. Every target requires its own design freeze, implementation evidence, independent review, and human acceptance.
+          </p>
+        </div>
+
+        <!-- Core Architectural Invariant -->
+        <div class="surface-card rounded-2xl p-5 sm:p-6 border-l-4" style="border-left-color: var(--accent-cyan);">
+          <div class="text-xs font-mono uppercase tracking-wider mb-1" style="color: var(--accent-cyan);">Core Architectural Invariant</div>
+          <p class="text-base sm:text-lg font-semibold" style="color: var(--text-primary);">
+            “Bowfin semantics do not change with the target. Only their validated realization changes.”
+          </p>
+          <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color: var(--text-muted);">
+            Ownership, <code class="font-mono">Result</code> obligations, effects, deterministic cleanup order, bounded execution, and terminal outcomes remain language properties across hosted, freestanding, and aerospace targets.
+          </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-target-filter="all" aria-pressed="true" class="target-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border" style="background-color: #42DEEE; border-color: #42DEEE; color: #081016;">All 8 Targets</button>
+          <button type="button" data-target-filter="hosted" aria-pressed="false" class="target-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Hosted (4)</button>
+          <button type="button" data-target-filter="freestanding" aria-pressed="false" class="target-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Freestanding (2)</button>
+          <button type="button" data-target-filter="aerospace" aria-pressed="false" class="target-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Aerospace (2)</button>
+        </div>
+
+        <!-- 8-Target Grid + Detail Inspector -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div id="targets-list" class="lg:col-span-7 space-y-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+            <div id="target-detail-card" class="surface-card rounded-2xl p-6 space-y-4 shadow-lg">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Deferred Target Note -->
+            <div class="elevated-card rounded-2xl p-5 space-y-2">
+              <div class="text-xs font-mono uppercase tracking-wider" style="color: var(--text-muted);">Explicitly Deferred</div>
+              <div class="font-semibold text-sm" style="color: var(--text-primary);">MSP430 (16-bit ultra-low-power)</div>
+              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                Retained as an optional future stress-test candidate, intentionally excluded from #1–#8 due to upstream LLVM MSP430 maturity limits and permanent 16-bit pointer compiler complexity.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification Honesty Boundaries -->
+        <div class="surface-card rounded-2xl p-6 sm:p-7 space-y-4">
+          <div class="text-xs font-mono uppercase tracking-wider" style="color: var(--accent-amber);">Verification Honesty Boundaries</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed" style="color: var(--text-secondary);">
+            <div>
+              <h3 class="font-semibold mb-1" style="color: var(--text-primary);">Simulator and FPGA proof is not flight certification.</h3>
+              <p>Passing open CI on <code class="font-mono text-xs">qemu-system-sparc</code>, RTEMS SIS, <code class="font-mono text-xs">qemu-system-riscv64</code>, or a commercial FPGA verifies compiler and runtime behavior on that execution model. It never implies rad-hard silicon validation or DO-178C / NPR 7150.2 / ARINC 653 certification.</p>
+            </div>
+            <div>
+              <h3 class="font-semibold mb-1" style="color: var(--text-primary);">Bounded execution is not automatic hard real-time.</h3>
+              <p>Configured fuel and work bounds do not by themselves establish worst-case execution time (WCET) on specific hardware pipelines, caches, or interrupt schedules.</p>
+            </div>
+            <div class="md:col-span-2">
+              <h3 class="font-semibold mb-1" style="color: var(--text-primary);">Apple Clang on Darwin is not a non-LLVM backend proof.</h3>
+              <p>On <code class="font-mono text-xs">#5 aarch64-apple-darwin</code>, compiling emitted Restricted C17 with Apple Command Line Tools (<code class="font-mono text-xs">cc</code>) verifies C17 lowering, Darwin ABI, Mach-O linking, and ad-hoc <code class="font-mono text-xs">codesign</code> parity; ARM64 non-LLVM backend independence is proven on <code class="font-mono text-xs">#4 aarch64-unknown-linux-gnu</code> using authentic GNU <code class="font-mono text-xs">gcc</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t py-8" style="border-color: var(--border-hairline);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
+      <div class="flex items-center gap-3">
+        <img src="./assets/bowfin-fish-sm.png" alt="Bowfin emblem" class="h-6 w-auto object-contain" />
+        <span><strong class="tracking-[0.14em]" style="color: var(--text-primary);">BOWFIN</strong> · Apache-2.0 WITH LLVM-exception · GitHub is the single source of truth.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-mono">
+        <a href="https://github.com/gregkrsak/bowfin" target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--accent-cyan);">Repository ↗</a>
+        <a href="https://github.com/gregkrsak/bowfin/blob/prod/docs/TARGET_ROADMAP.md" target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text-secondary);">Target Roadmap ↗</a>
+        <a href="https://github.com/gregkrsak/bowfin/issues" target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text-secondary);">Issues ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold shadow-xl border opacity-0 pointer-events-none transition-all duration-200 translate-y-2" style="background-color: #0D1320; border-color: #42DEEE; color: #F2F5FB;">
+    Copied to clipboard
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
