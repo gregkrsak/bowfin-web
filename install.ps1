@@ -30,6 +30,9 @@ function Invoke-BowfinInstall {
     )
 
     $ErrorActionPreference = 'Stop'
+    # Suppress the PowerShell 5.1 progress bar locally so Invoke-WebRequest runs at full speed
+    # without mutating the caller's session $ProgressPreference.
+    $ProgressPreference = 'SilentlyContinue'
 
     # Pinned release version and official GitHub release base URL.
     $BowfinVersion = '0.0.1'
@@ -104,6 +107,8 @@ function Invoke-BowfinInstall {
             $env:Path = $FilteredSession -join ';'
         }
 
+        # Clear BOWFIN_UNINSTALL so a piped uninstall does not block a subsequent install in the same session.
+        Remove-Item -Path Env:BOWFIN_UNINSTALL -ErrorAction SilentlyContinue
         Write-Host 'Uninstall complete.'
         return
     }
@@ -266,4 +271,9 @@ function Invoke-BowfinInstall {
     }
 }
 
-Invoke-BowfinInstall -Uninstall:$Uninstall
+# Execute the installer and remove the helper function from the caller's session afterward.
+try {
+    Invoke-BowfinInstall -Uninstall:$Uninstall
+} finally {
+    Remove-Item -Path Function:\Invoke-BowfinInstall -ErrorAction SilentlyContinue
+}
