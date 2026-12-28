@@ -310,7 +310,7 @@
       status: 'Active Proving Ground',
       shortRole: 'Hosted Windows native platform',
       axis: '64-bit PE-COFF, Win64 ABI. Active proving ground alongside Linux x86-64 for Bowfin\'s dual native backends (Direct LLVM via pinned llc-18 + Restricted C17 via GNU gcc) under 3-way parity with the reference interpreter.',
-      ci: 'Windows host / MinGW-w64 cross-toolchain'
+      ci: 'Native 64-bit Windows host (windows-2022 CI, 25/25 Stage N2 controls + Windows 11 hardware parity; MinGW-w64 UCRT GCC + LLVM 18 llc)'
     },
     {
       num: 3,
